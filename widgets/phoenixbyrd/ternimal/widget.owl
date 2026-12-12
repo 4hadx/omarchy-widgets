@@ -5,25 +5,27 @@ widget "ternimal" {
   minSize: 3x3
   padding: 0
 
-  // Ternimal itself has no pacman package (AUR only), so the tile builds it on
-  // first run (see installScript); the repo packages that build needs are here.
+  // The creature is ternimal by Philipp Emanuel Weidmann (github.com/p-e-w/ternimal, GPL-3.0).
+  // It has no pacman package (AUR only), so the install button builds it (see installScript);
+  // the repo packages that build needs are here.
   requires { pacman: ["curl", "rust", "tar"] }
 
-  meta { owl: 10; description: "Live ternimal creature on your home screen — tap to play, pauses in battery saver; builds ternimal on first run (no pacman package)"; version: "1.3"; license: "MIT"; category: "dev" }
+  meta { owl: 10; description: "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"; version: "1.3.1"; license: "MIT"; category: "fun" }
 
   source now = clock every 1s
-  source ternimalBin = cmd("test -x /usr/bin/ternimal && echo yes || echo no") every 10s
+  state ternimalReady = false
+  // looked for until it is there, then no more
+  source ternimalBin = cmd(ternimalReady ? null : "test -x /usr/bin/ternimal && echo yes || echo no") every 10s
   source installLog = file("~/.cache/ternimal-install.log")
   source modes = android.modes
 
-  let ternimalReady = ternimalBin == "yes"
+  // the install button was tapped and the build is not done yet
+  state building = false
   let lastLogLine = last(lines(installLog ?? "")) ?? ""
   let installScript = """
     exec 9>/tmp/ternimal-install.lock
     flock -n 9 || exit 0
     set -e
-    echo "installing ternimal: rust toolchain (one-time)..."
-    pacman -S --needed --noconfirm curl rust tar || pacman -Syu --needed --noconfirm curl rust tar
     echo "installing ternimal: downloading v0.1.0 (sha256 checked)..."
     d=$(mktemp -d)
     curl -fsSL -o "$d/ternimal.tar.gz" https://github.com/p-e-w/ternimal/archive/v0.1.0.tar.gz
@@ -148,15 +150,12 @@ widget "ternimal" {
     restartAt = 0
   }
 
-  // First run (and retries while it is missing): build ternimal in the
-  // background. The script holds a lock, so retries never run two installs
-  // at once, and setsid detaches it past run()'s 30s stop.
-  when ternimalBin == "no" {
-    run(installCmd)
-  }
-
-  every 2m {
-    if ternimalBin == "no" { run(installCmd) }
+  // The install button builds ternimal in the background. The script holds a
+  // lock, so two taps never run two installs at once, and setsid detaches it
+  // past run()'s 30s stop.
+  when ternimalBin == "yes" {
+    ternimalReady = true
+    building = false
   }
 
   Box {
@@ -191,13 +190,13 @@ widget "ternimal" {
         justify: center
         padding: 16
         gap: 6
-        Text { text: ternimalBin == null ? "ternimal…" : "installing ternimal"; style: title; align: center }
-        Text { text: ternimalBin == null ? "checking…" : "First run: building ternimal from source (one-time, needs Rust)."; style: small; color: muted; align: center }
-        if lastLogLine != "" {
+        Text { text: ternimalBin == null ? "ternimal…" : building ? "installing ternimal" : "ternimal"; style: title; align: center }
+        Text { text: ternimalBin == null ? "checking…" : building ? "building it from source, once" : "it has no package, so it is built from source once"; style: small; color: muted; align: center }
+        if building && lastLogLine != "" {
           Text { text: lastLogLine; style: small; color: muted; align: center }
         }
         if ternimalBin == "no" {
-          Button { text: "install ternimal"; color: accent; onTap: run(installCmd) }
+          Button { text: building ? "try again" : "install ternimal"; color: accent; onTap: { building = true; run(installCmd) } }
         }
       }
     }
