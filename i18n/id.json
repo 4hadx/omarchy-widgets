@@ -1144,6 +1144,14 @@
         "description": "A pixel shoebill by a swamp pond. It stalks and catches fish on its own; tap the bucket to feed it, the pond to add fish. Pet it, it clatters its bill"
       }
     },
+    "hdelo0204-crypto/snowshoe": {
+      "name": "kelinci salju",
+      "description": "Kelinci salju piksel di hutan yang mengikuti musim: bunga, hijau musim panas, daun gugur, salju. Bulunya memutih di musim dingin. Elus, gelitik, garuk, dan beri makan",
+      "source": {
+        "name": "snowshoe",
+        "description": "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"
+      }
+    },
     "hdelo0204-crypto/tiger": {
       "name": "harimau",
       "description": "Harimau piksel di bawah pohon di antara rumput dan bambu. Elus, gelitik, garuk, beri daging, goyangkan daun; tidur di rumput dan bersembunyi di bawah daun saat hujan",
@@ -2056,6 +2064,14 @@
         "description": "Pick the home screen's wallpaper: the theme's own, every Omarchy background, open community art from OpenDesktop and Wikimedia Commons photos"
       }
     },
+    "nakimirai/spectrum-waterfall": {
+      "name": "spektrum air terjun",
+      "description": "Spektrum air terjun berkelanjutan dari 24 pita VisBridge: waktu di sumbu x, 45 Hz hingga 14 kHz di sumbu y. Ketuk untuk jendela waktu dan gain. Perlu aplikasi Android VisBridge.",
+      "source": {
+        "name": "spectrum waterfall",
+        "description": "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
+      }
+    },
     "netjabellan/fusion-4096": {
       "name": "Fusion 4096",
       "description": "Gabungkan ubin yang sama dan capai 4096.",
@@ -2310,6 +2326,14 @@
       "source": {
         "name": "moon phase",
         "description": "The moon's phase, how much of it is lit, and when it rises and sets, with the next quarters behind a tap."
+      }
+    },
+    "phoenixbyrd/ternimal": {
+      "name": "ternimal",
+      "description": "Makhluk hidup dari cahaya warna-warni yang berenang di terminal, digambar oleh ternimal: ketuk untuk memutar, acak bentuk dan warnanya",
+      "source": {
+        "name": "ternimal",
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
       }
     },
     "placq/life": {
@@ -3970,6 +3994,14 @@
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
       }
     },
+    "dgtwt/media-center-remote": {
+      "name": "remote pusat media",
+      "description": "Kendalikan pemutaran, volume, navigasi, subtitle, dan input teks Kodi dari ponselmu.",
+      "source": {
+        "name": "media center remote",
+        "description": "Control Kodi playback, volume, navigation, subtitles, and text input from your phone."
+      }
+    },
     "dgtwt/orbit-pulse": {
       "name": "Orbit Pulse",
       "description": "Menghindar mengikuti irama musikmu sendiri. Lewati dinding yang berputar dan kumpulkan percikan untuk mengisi perisai. Arena berdenyut mengikuti musik dari aplikasi Linux OmaLauncher.",
@@ -4072,6 +4104,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/kitap-kurdu": {
+      "name": "kitap-kurdu",
+      "description": "Membuka Kitap Kurdu, pembaca PDF dan EPUB ringan bergaya e-ink untuk Linux (GTK4) dengan antarmuka bahasa Turki, dan memasangnya dari GitHub dengan satu ketukan",
+      "source": {
+        "name": "kitap-kurdu",
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
@@ -5316,6 +5356,22 @@
       "source": {
         "name": "logical",
         "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
+    "phoenixbyrd/modern-drawer": {
+      "name": "laci modern",
+      "description": "Laci aplikasi modern: tab, folder, favorit dan kategori, pengurutan, kisi atau daftar, aplikasi tersembunyi, dan lembar pengaturan",
+      "source": {
+        "name": "modern drawer",
+        "description": "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"
+      }
+    },
+    "phoenixbyrd/notification-center": {
+      "name": "pusat notifikasi",
+      "description": "Panel usap ke bawah modern bergaya Android: ubin setelan cepat, kecerahan dan volume, media, dan notifikasi",
+      "source": {
+        "name": "notification center",
+        "description": "A modern Android-style swipe-down shade: quick-settings tiles, brightness and volume, media and notifications"
       }
     },
     "simonschubert/bloom": {

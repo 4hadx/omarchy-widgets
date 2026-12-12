@@ -1144,6 +1144,14 @@
         "description": "A pixel shoebill by a swamp pond. It stalks and catches fish on its own; tap the bucket to feed it, the pond to add fish. Pet it, it clatters its bill"
       }
     },
+    "hdelo0204-crypto/snowshoe": {
+      "name": "雪鞋兔",
+      "description": "一只像素雪鞋兔，住在随季节变化的森林里：春花、夏绿、落叶、白雪。冬天毛色会变白。可以抚摸、挠痒、搔一搔和喂食",
+      "source": {
+        "name": "snowshoe",
+        "description": "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"
+      }
+    },
     "hdelo0204-crypto/tiger": {
       "name": "老虎",
       "description": "草丛和竹林中树下的像素老虎。抚摸、挠痒、喂肉、摇动树叶；它会在草丛中打盹，下雨时躲到叶子下",
@@ -2056,6 +2064,14 @@
         "description": "Pick the home screen's wallpaper: the theme's own, every Omarchy background, open community art from OpenDesktop and Wikimedia Commons photos"
       }
     },
+    "nakimirai/spectrum-waterfall": {
+      "name": "频谱瀑布",
+      "description": "用 VisBridge 的 24 个对数频段绘制的连续瀑布频谱：横轴为时间，纵轴为 45 Hz 到 14 kHz。点按可调整时间窗口和增益。需要 Android 应用 VisBridge。",
+      "source": {
+        "name": "spectrum waterfall",
+        "description": "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
+      }
+    },
     "netjabellan/fusion-4096": {
       "name": "Fusion 4096",
       "description": "合并相同方块，冲击 4096。",
@@ -2310,6 +2326,14 @@
       "source": {
         "name": "moon phase",
         "description": "The moon's phase, how much of it is lit, and when it rises and sets, with the next quarters behind a tap."
+      }
+    },
+    "phoenixbyrd/ternimal": {
+      "name": "ternimal",
+      "description": "一只由彩色光构成的生物在终端里游动，由 ternimal 绘制：点按播放，随机变换形状和颜色",
+      "source": {
+        "name": "ternimal",
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
       }
     },
     "placq/life": {
@@ -3970,6 +3994,14 @@
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
       }
     },
+    "dgtwt/media-center-remote": {
+      "name": "媒体中心遥控器",
+      "description": "用手机控制 Kodi 的播放、音量、导航、字幕和文字输入。",
+      "source": {
+        "name": "media center remote",
+        "description": "Control Kodi playback, volume, navigation, subtitles, and text input from your phone."
+      }
+    },
     "dgtwt/orbit-pulse": {
       "name": "Orbit Pulse",
       "description": "随着你自己的音乐节拍闪避。穿过旋转的墙壁，收集火花为护盾充能。竞技场随 OmaLauncher Linux 应用播放的音乐律动。",
@@ -4072,6 +4104,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/kitap-kurdu": {
+      "name": "kitap-kurdu",
+      "description": "打开 Kitap Kurdu：一款适用于 Linux（GTK4）的轻量电子墨水风格 PDF 和 EPUB 阅读器，界面为土耳其语，点按即可从 GitHub 安装",
+      "source": {
+        "name": "kitap-kurdu",
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
@@ -5316,6 +5356,22 @@
       "source": {
         "name": "logical",
         "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
+    "phoenixbyrd/modern-drawer": {
+      "name": "现代应用抽屉",
+      "description": "现代应用抽屉：标签页、文件夹、收藏和分类、排序、网格或列表、隐藏应用以及设置页",
+      "source": {
+        "name": "modern drawer",
+        "description": "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"
+      }
+    },
+    "phoenixbyrd/notification-center": {
+      "name": "通知中心",
+      "description": "现代 Android 风格的下拉面板：快捷设置磁贴、亮度和音量、媒体与通知",
+      "source": {
+        "name": "notification center",
+        "description": "A modern Android-style swipe-down shade: quick-settings tiles, brightness and volume, media and notifications"
       }
     },
     "simonschubert/bloom": {

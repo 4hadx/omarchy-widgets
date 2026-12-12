@@ -1144,6 +1144,14 @@
         "description": "A pixel shoebill by a swamp pond. It stalks and catches fish on its own; tap the bucket to feed it, the pond to add fish. Pet it, it clatters its bill"
       }
     },
+    "hdelo0204-crypto/snowshoe": {
+      "name": "заяц-беляк",
+      "description": "Пиксельный американский беляк в лесу, который живёт по временам года: цветение, летняя зелень, листопад, снег. Зимой его шубка белеет. Гладьте, щекочите, чешите и кормите",
+      "source": {
+        "name": "snowshoe",
+        "description": "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"
+      }
+    },
     "hdelo0204-crypto/tiger": {
       "name": "тигр",
       "description": "Пиксельный тигр под деревом среди травы и бамбука. Гладьте, щекочите, чешите, кормите мясом, трясите листья; он дремлет в траве, а в дождь прячется под лист",
@@ -2056,6 +2064,14 @@
         "description": "Pick the home screen's wallpaper: the theme's own, every Omarchy background, open community art from OpenDesktop and Wikimedia Commons photos"
       }
     },
+    "nakimirai/spectrum-waterfall": {
+      "name": "спектр-водопад",
+      "description": "Непрерывный спектр-водопад из 24 полос VisBridge: время по горизонтали, от 45 Гц до 14 кГц по вертикали. Нажмите, чтобы выбрать окно и усиление. Нужно Android-приложение VisBridge.",
+      "source": {
+        "name": "spectrum waterfall",
+        "description": "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
+      }
+    },
     "netjabellan/fusion-4096": {
       "name": "Fusion 4096",
       "description": "Объединяйте одинаковые плитки и дойдите до 4096.",
@@ -2310,6 +2326,14 @@
       "source": {
         "name": "moon phase",
         "description": "The moon's phase, how much of it is lit, and when it rises and sets, with the next quarters behind a tap."
+      }
+    },
+    "phoenixbyrd/ternimal": {
+      "name": "ternimal",
+      "description": "Живое существо из цветного света плавает в терминале, его рисует ternimal: нажмите, чтобы запустить, и перемешивайте форму и цвета",
+      "source": {
+        "name": "ternimal",
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
       }
     },
     "placq/life": {
@@ -3970,6 +3994,14 @@
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
       }
     },
+    "dgtwt/media-center-remote": {
+      "name": "пульт медиацентра",
+      "description": "Управляйте с телефона воспроизведением, громкостью, навигацией, субтитрами и вводом текста в Kodi.",
+      "source": {
+        "name": "media center remote",
+        "description": "Control Kodi playback, volume, navigation, subtitles, and text input from your phone."
+      }
+    },
     "dgtwt/orbit-pulse": {
       "name": "Orbit Pulse",
       "description": "Уворачивайтесь в ритме своей музыки. Проскальзывайте сквозь вращающиеся стены и собирайте искры для щита. Арена пульсирует под музыку из Linux-приложений OmaLauncher.",
@@ -4072,6 +4104,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/kitap-kurdu": {
+      "name": "kitap-kurdu",
+      "description": "Открывает Kitap Kurdu, лёгкую читалку PDF и EPUB в стиле e-ink для Linux (GTK4) с интерфейсом на турецком, и устанавливает её с GitHub по нажатию",
+      "source": {
+        "name": "kitap-kurdu",
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
@@ -5316,6 +5356,22 @@
       "source": {
         "name": "logical",
         "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
+    "phoenixbyrd/modern-drawer": {
+      "name": "современное меню приложений",
+      "description": "Современное меню приложений: вкладки, папки, избранное и категории, сортировка, сетка или список, скрытые приложения и экран настроек",
+      "source": {
+        "name": "modern drawer",
+        "description": "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"
+      }
+    },
+    "phoenixbyrd/notification-center": {
+      "name": "центр уведомлений",
+      "description": "Современная шторка в стиле Android: плитки быстрых настроек, яркость и громкость, медиа и уведомления",
+      "source": {
+        "name": "notification center",
+        "description": "A modern Android-style swipe-down shade: quick-settings tiles, brightness and volume, media and notifications"
       }
     },
     "simonschubert/bloom": {

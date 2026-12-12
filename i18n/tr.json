@@ -1144,6 +1144,14 @@
         "description": "A pixel shoebill by a swamp pond. It stalks and catches fish on its own; tap the bucket to feed it, the pond to add fish. Pet it, it clatters its bill"
       }
     },
+    "hdelo0204-crypto/snowshoe": {
+      "name": "kar tavşanı",
+      "description": "Mevsimleri izleyen bir ormanda piksel bir kar tavşanı: çiçekler, yaz yeşili, dökülen yapraklar, kar. Kürkü kışın beyazlaşır. Sev, gıdıkla, kaşı ve besle",
+      "source": {
+        "name": "snowshoe",
+        "description": "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"
+      }
+    },
     "hdelo0204-crypto/tiger": {
       "name": "kaplan",
       "description": "Çimen ve bambular arasında ağacın altında piksel bir kaplan. Sev, gıdıkla, kaşı, et ver, yaprakları salla; çimende uyur, yağmurda bir yaprağın altına saklanır",
@@ -2056,6 +2064,14 @@
         "description": "Pick the home screen's wallpaper: the theme's own, every Omarchy background, open community art from OpenDesktop and Wikimedia Commons photos"
       }
     },
+    "nakimirai/spectrum-waterfall": {
+      "name": "spektrum şelalesi",
+      "description": "VisBridge'in 24 bandından kesintisiz şelale spektrumu: yatayda zaman, dikeyde 45 Hz - 14 kHz. Pencere ve kazanç için dokun. VisBridge Android uygulaması gerekir.",
+      "source": {
+        "name": "spectrum waterfall",
+        "description": "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
+      }
+    },
     "netjabellan/fusion-4096": {
       "name": "Fusion 4096",
       "description": "Eşleşen taşları birleştir ve 4096'ya ulaş.",
@@ -2310,6 +2326,14 @@
       "source": {
         "name": "moon phase",
         "description": "The moon's phase, how much of it is lit, and when it rises and sets, with the next quarters behind a tap."
+      }
+    },
+    "phoenixbyrd/ternimal": {
+      "name": "ternimal",
+      "description": "Terminalde yüzen, renkli ışıktan canlı bir yaratık; ternimal çizer: oynatmak için dokun, biçimini ve renklerini karıştır",
+      "source": {
+        "name": "ternimal",
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
       }
     },
     "placq/life": {
@@ -3970,6 +3994,14 @@
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
       }
     },
+    "dgtwt/media-center-remote": {
+      "name": "medya merkezi kumandası",
+      "description": "Kodi'de oynatmayı, sesi, gezinmeyi, altyazıları ve metin girişini telefonundan yönet.",
+      "source": {
+        "name": "media center remote",
+        "description": "Control Kodi playback, volume, navigation, subtitles, and text input from your phone."
+      }
+    },
     "dgtwt/orbit-pulse": {
       "name": "Orbit Pulse",
       "description": "Kendi müziğinin ritmine göre kaç. Dönen duvarların arasından geç ve kalkanını doldurmak için kıvılcımları topla. Arena, OmaLauncher Linux uygulamalarında çalan müzikle atar.",
@@ -4072,6 +4104,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/kitap-kurdu": {
+      "name": "kitap-kurdu",
+      "description": "Linux (GTK4) için Türkçe arayüzlü, hafif, e-mürekkep tarzı PDF ve EPUB okuyucu Kitap Kurdu'nu açar ve tek dokunuşla GitHub'dan kurar",
+      "source": {
+        "name": "kitap-kurdu",
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
@@ -5316,6 +5356,22 @@
       "source": {
         "name": "logical",
         "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
+    "phoenixbyrd/modern-drawer": {
+      "name": "modern çekmece",
+      "description": "Modern bir uygulama çekmecesi: sekmeler, klasörler, favoriler ve kategoriler, sıralama, ızgara veya liste, gizli uygulamalar ve ayarlar sayfası",
+      "source": {
+        "name": "modern drawer",
+        "description": "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"
+      }
+    },
+    "phoenixbyrd/notification-center": {
+      "name": "bildirim merkezi",
+      "description": "Android tarzı modern bir aşağı kaydırma paneli: hızlı ayar kutucukları, parlaklık ve ses, medya ve bildirimler",
+      "source": {
+        "name": "notification center",
+        "description": "A modern Android-style swipe-down shade: quick-settings tiles, brightness and volume, media and notifications"
       }
     },
     "simonschubert/bloom": {

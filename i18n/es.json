@@ -1144,6 +1144,14 @@
         "description": "A pixel shoebill by a swamp pond. It stalks and catches fish on its own; tap the bucket to feed it, the pond to add fish. Pet it, it clatters its bill"
       }
     },
+    "hdelo0204-crypto/snowshoe": {
+      "name": "liebre americana",
+      "description": "Una liebre americana en píxeles en un bosque que sigue las estaciones: flores, verde de verano, hojas que caen, nieve. En invierno es blanca. Acaríciala, hazle cosquillas, ráscala y aliméntala",
+      "source": {
+        "name": "snowshoe",
+        "description": "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"
+      }
+    },
     "hdelo0204-crypto/tiger": {
       "name": "tigre",
       "description": "Un tigre en píxeles bajo un árbol entre hierba y bambú. Acarícialo, hazle cosquillas, ráscalo, dale carne, sacude las hojas; duerme en la hierba y se tapa con una hoja si llueve",
@@ -2056,6 +2064,14 @@
         "description": "Pick the home screen's wallpaper: the theme's own, every Omarchy background, open community art from OpenDesktop and Wikimedia Commons photos"
       }
     },
+    "nakimirai/spectrum-waterfall": {
+      "name": "cascada espectral",
+      "description": "Un espectro en cascada continuo con las 24 bandas de VisBridge: el tiempo en horizontal, de 45 Hz a 14 kHz en vertical. Toca para ajustar ventana y ganancia. Requiere la app de Android VisBridge.",
+      "source": {
+        "name": "spectrum waterfall",
+        "description": "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
+      }
+    },
     "netjabellan/fusion-4096": {
       "name": "Fusión 4096",
       "description": "Fusiona fichas iguales y llega a 4096.",
@@ -2310,6 +2326,14 @@
       "source": {
         "name": "moon phase",
         "description": "The moon's phase, how much of it is lit, and when it rises and sets, with the next quarters behind a tap."
+      }
+    },
+    "phoenixbyrd/ternimal": {
+      "name": "ternimal",
+      "description": "Una criatura de luz de colores que nada en una terminal, dibujada por ternimal: toca para ponerla en marcha y mezcla su forma y sus colores",
+      "source": {
+        "name": "ternimal",
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
       }
     },
     "placq/life": {
@@ -3970,6 +3994,14 @@
         "description": "A beach-themed solo card game. Find the one color or number match in ten hands, with a relaxed soundtrack or three timed challenges."
       }
     },
+    "dgtwt/media-center-remote": {
+      "name": "mando de centro multimedia",
+      "description": "Controla desde el móvil la reproducción, el volumen, la navegación, los subtítulos y la entrada de texto de Kodi.",
+      "source": {
+        "name": "media center remote",
+        "description": "Control Kodi playback, volume, navigation, subtitles, and text input from your phone."
+      }
+    },
     "dgtwt/orbit-pulse": {
       "name": "Orbit Pulse",
       "description": "Esquiva al ritmo de tu propia música. Pasa entre muros giratorios y recoge chispas para cargar tu escudo. La arena late con la música de las apps Linux de OmaLauncher.",
@@ -4072,6 +4104,14 @@
       "source": {
         "name": "tetris",
         "description": "Touch Tetris with theme colors, ghost pieces, seven-bag randomizer and saved best score"
+      }
+    },
+    "jeboaa/kitap-kurdu": {
+      "name": "kitap-kurdu",
+      "description": "Abre Kitap Kurdu, un lector ligero de PDF y EPUB con estilo de tinta electrónica para Linux (GTK4), con interfaz en turco, y lo instala desde GitHub con un toque",
+      "source": {
+        "name": "kitap-kurdu",
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
@@ -5316,6 +5356,22 @@
       "source": {
         "name": "logical",
         "description": "Swipe up for most-used apps, recent ones, then every app by letter, with favs in reach above the bar"
+      }
+    },
+    "phoenixbyrd/modern-drawer": {
+      "name": "cajón moderno",
+      "description": "Un cajón de aplicaciones moderno: pestañas, carpetas, favoritos y categorías, orden, cuadrícula o lista, apps ocultas y un panel de ajustes",
+      "source": {
+        "name": "modern drawer",
+        "description": "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"
+      }
+    },
+    "phoenixbyrd/notification-center": {
+      "name": "centro de notificaciones",
+      "description": "Un panel desplegable moderno al estilo de Android: ajustes rápidos, brillo y volumen, multimedia y notificaciones",
+      "source": {
+        "name": "notification center",
+        "description": "A modern Android-style swipe-down shade: quick-settings tiles, brightness and volume, media and notifications"
       }
     },
     "simonschubert/bloom": {
