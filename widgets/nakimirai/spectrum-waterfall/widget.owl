@@ -4,7 +4,7 @@ widget "spectrum waterfall" {
   padding: 0
   meta {
     description: "A continuous waterfall spectrum from VisBridge's 24 log-spaced bands: time on the x axis, 45 Hz to 14 kHz up the y axis. Tap it for the window and gain. Needs the VisBridge Android app."
-    version: "1.1"
+    version: "1.1.1"
     license: "MIT"
     category: "media"
     owl: 22
@@ -20,11 +20,11 @@ widget "spectrum waterfall" {
   state gain = 1.0 persist
   state menu = false
 
-  // History: one ring per band, each holding the last 300 frames. A state's lists hold at most
-  // 1000 items each, so 24 lists of 300 are fine, and a frame only rewrites one slot per band.
+  // History: a ring of the last 300 frames, each kept as its column's 24 colors, so a frame only
+  // works out its own column and a changed gain shows from the next one on.
   state head = 0
   state lastAt = -100
-  state bands = range(24).map(_ => range(300).map(_ => 0))
+  state cols = range(300).map(_ => null)
 
   // VisBridge pushes about 20 frames a second, so a window is that many columns of history.
   let maxw = 300
@@ -37,9 +37,17 @@ widget "spectrum waterfall" {
   // No `time` in the waterfall: it redraws when a new frame arrives (~20 a second), so the scroll keeps
   // pace with the audio.
 
+  let ramp = [
+    "#000000", "#00140f", "#00261b", "#003a27", "#005234", "#006c43",
+    "#008951", "#00a860", "#00c670", "#00e283", "#19f3a4", "#42f8c8",
+    "#68f6e4", "#8cffc0", "#b8ffa0", "#eaffdd"
+  ]
+  // The high bands are quieter in real audio, so lift them a little more than the low ones.
+  let tilt = range(24).map(k => k < 8 ? lerp(0.85, 1.0, k / 8) : (k < 16 ? lerp(1.0, 1.2, (k - 8) / 8) : lerp(1.2, 1.6, (k - 16) / 8)))
+
   on vis each {
     if value != null && len(value) >= 24 {
-      bands = range(24).map(b => set(bands[b], head, clamp(num(value[b], 0), 0, 1)))
+      cols = set(cols, head, range(24).map(b => ramp[clamp(floor(pow(clamp(clamp(num(value[b], 0), 0, 1) * gain * tilt[b], 0, 1), 2.5) * 15), 0, 15)]))
       head = (head + 1) % maxw
       lastAt = now != null ? now : lastAt
     }
@@ -59,19 +67,11 @@ widget "spectrum waterfall" {
     // Each column is a single rect with all 24 bands as a vertical gradient, so it stays cheap to draw.
     Canvas {
       fill: true
-      let ramp = [
-        "#000000", "#00140f", "#00261b", "#003a27", "#005234", "#006c43",
-        "#008951", "#00a860", "#00c670", "#00e283", "#19f3a4", "#42f8c8",
-        "#68f6e4", "#8cffc0", "#b8ffa0", "#eaffdd"
-      ]
-      // The high bands are quieter in real audio, so lift them a little more than the low ones.
-      let tilt = range(24).map(k => k < 8 ? lerp(0.85, 1.0, k / 8) : (k < 16 ? lerp(1.0, 1.2, (k - 8) / 8) : lerp(1.2, 1.6, (k - 16) / 8)))
       let colW = width / ncols
 
       for i in range(ncols) {
         let idx = (head - ncols + i + maxw) % maxw
-        let colors = range(24).map(k => ramp[clamp(floor(pow(clamp(bands[k][idx] * gain * tilt[k], 0, 1), 2.5) * 15), 0, 15)])
-        rect(i * colW, 0, colW + 0.6, height, fill: linear(0, height, 0, 0, colors))
+        if cols[idx] != null { rect(i * colW, 0, colW + 0.6, height, fill: linear(0, height, 0, 0, cols[idx])) }
       }
 
       // The leading edge, where the newest column comes in.
@@ -94,6 +94,20 @@ widget "spectrum waterfall" {
           return half4(0.0, 0.0, 0.0, min(max(a, dim), 0.72));
         }
       """
+    }
+
+    // Nothing to draw without VisBridge: say so, and open it on a tap.
+    if vis != null && vis.open != true && !menu {
+      Column {
+        fill: true
+        align: center
+        justify: center
+        gap: 4
+        padding: 12
+        onTap: androidApp("dev.visbridge")
+        Text { text: "no spectrum yet"; fontSize: 13; color: palette.ink; align: center }
+        Text { text: "tap to open the VisBridge app and start it"; fontSize: 11; color: alpha(palette.ink, 0.7); align: center }
+      }
     }
 
     // Settings: a window and a gain, and the transport. They cover the tile only while it's open,
