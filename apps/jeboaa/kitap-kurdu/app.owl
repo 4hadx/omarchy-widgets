@@ -1,5 +1,5 @@
 app "kitap-kurdu" {
-  meta { owl: 8; description: "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4), and installs it from GitHub on first use"; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 8; description: "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"; version: "1.0.1"; license: "MIT"; category: "productivity" }
   title: ""
   // Kitap Kurdu ("bookworm") is a GTK4 + Poppler program, not OWL: this app is its door. Its packages come
   // from requires; the install key fetches three files from github.com/Jeboaa/kitap-kurdu at a fixed commit,
@@ -30,8 +30,9 @@ app "kitap-kurdu" {
   requires { pacman: ["python", "python-gobject", "gtk4", "poppler-glib", "python-cairo", "python-pillow", "curl", "coreutils"] }
   // The icon again, drawn large in the view.
   asset logo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KICAgIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTYiIGZpbGw9IiMyRjRCNUEiLz4KICAgIDxwYXRoIGQ9Ik0yNCAyMTRjMzQtMTUgNjYtMTUgMTA0IDR2LTk0Yy0zOC0xOS03MC0xOS0xMDQtNHoiIGZpbGw9IiMxRTM0NDAiLz4KICAgIDxwYXRoIGQ9Ik0yMzIgMjE0Yy0zNC0xNS02Ni0xNS0xMDQgNHYtOTRjMzgtMTkgNzAtMTkgMTA0LTR6IiBmaWxsPSIjMUUzNDQwIi8+CiAgICA8cGF0aCBkPSJNMjggMjAyYzMyLTEzIDYyLTEzIDEwMCA0di05MmMtMzgtMTctNjgtMTctMTAwLTR6IiBmaWxsPSIjRjRFRURGIi8+CiAgICA8cGF0aCBkPSJNMjI4IDIwMmMtMzItMTMtNjItMTMtMTAwIDR2LTkyYzM4LTE3IDY4LTE3IDEwMC00eiIgZmlsbD0iI0ZGRjlFQyIvPgogICAgPHBhdGggZD0iTTEyOCAxMTR2OTIiIHN0cm9rZT0iI0M5QkZBOCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cGF0aCBkPSJNNDggMTQwaDU2TTQ4IDE2MGg1Nk00OCAxODBoNDAiIHN0cm9rZT0iI0I3QUQ5NyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNTIgMTgyaDUyTTE1MiAxOTZoMzYiIHN0cm9rZT0iI0M5QkZBOCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik02MCAxMTZWNzRsMTIgMTAgMTItMTB2Mzh6IiBmaWxsPSIjRDk1MzRGIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTc2IiBjeT0iMTYwIiByeD0iMjQiIHJ5PSIxMCIgZmlsbD0iIzRBMzUyNCIvPgogICAgPGNpcmNsZSBjeD0iMTc2IiBjeT0iMTQ4IiByPSIyMCIgZmlsbD0iIzdDQjM0MiIvPgogICAgPGNpcmNsZSBjeD0iMTcwIiBjeT0iMTIwIiByPSIyMiIgZmlsbD0iIzhCQzM0QSIvPgogICAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iOTIiIHI9IjI0IiBmaWxsPSIjN0NCMzQyIi8+CiAgICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSI1OCIgcj0iMzQiIGZpbGw9IiM5Q0NDNjUiLz4KICAgIDxwYXRoIGQ9Ik0xMjggNzZhMzQgMzQgMCAwIDAgNTQtOGEzNCAzNCAwIDAgMS01NCA4eiIgZmlsbD0iIzdDQjM0MiIvPgogICAgPGNpcmNsZSBjeD0iMTM2IiBjeT0iNTQiIHI9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGNpcmNsZSBjeD0iMTY2IiBjeT0iNTQiIHI9IjE0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTE0OCA1Mmg2IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iNTciIHI9IjUiIGZpbGw9IiMxQTFBMUEiLz4KICAgIDxjaXJjbGUgY3g9IjE2OSIgY3k9IjU3IiByPSI1IiBmaWxsPSIjMUExQTFBIi8+CiAgICA8cGF0aCBkPSJNMTQwIDgwcTExIDggMjIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzM2OTFFIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvc3ZnPgo="
-  source have = cmd("command -v kitap-kurdu >/dev/null && echo yes || echo no") every 10s
   state opened = false
+  // looked for until it is there, then no more
+  source have = cmd(opened ? null : "command -v kitap-kurdu >/dev/null && echo yes || echo no") every 10s
 
   // Open the reader as soon as it's there, once each time this app opens.
   when have == "yes" && !opened {
@@ -50,7 +51,7 @@ app "kitap-kurdu" {
     Image { src: logo; size: 160 }
     Text { text: "Kitap Kurdu"; fontSize: 30; align: center }
     Text { text: "An e-ink style PDF and EPUB reader: reflowing text, themes, bookmarks, search, swipe to turn pages."; align: center; color: muted }
-    if have == "yes" {
+    if opened || have == "yes" {
       Button { text: "Open"; onTap: app("kitap-kurdu") }
     } else if have == "no" {
       Text { text: "Not installed yet. Install copies the reader from github.com/Jeboaa/kitap-kurdu, checked against its SHA-256."; align: center; color: muted; fontSize: 13 }
