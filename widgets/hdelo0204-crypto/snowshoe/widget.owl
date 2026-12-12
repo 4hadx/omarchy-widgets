@@ -1,10 +1,10 @@
 widget "snowshoe" {
-  meta { owl: 19; description: "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"; version: "1.0"; license: "MIT"; category: "pets" }
+  meta { owl: 19; description: "A pixel snowshoe hare in a forest that follows the seasons: blossom, summer green, falling leaves, snow. Its coat turns white in winter. Pet, tickle, scritch and feed it"; version: "1.0.1"; license: "MIT"; category: "pets" }
   size: 3x3
   minSize: 2x2
   padding: 0
 
-  // A snowshoe hare, built on the tiger. Seasons go by the phone's month:
+  // A snowshoe hare, built on the tiger, which follows ssalentin's red panda. Seasons go by the phone's month:
   // spring March-May, summer June-August, fall September-November, winter
   // December-February. Its coat is white in winter and brown otherwise, patchy
   // while it moults (the second half of November, the first half of March).
