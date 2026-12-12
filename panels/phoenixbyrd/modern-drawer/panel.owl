@@ -9,7 +9,7 @@ panel "modern drawer" {
   // A–Z list; favourites pin apps just under them, with a spot of their own even when nothing is pinned. A
   // long press on an app offers folders, tabs, favourites, hiding and Android's own actions. The drawer always
   // opens at the top again, and swiping sideways in a folder returns to it.
-  meta { description: "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"; version: "2.4"; license: "MIT"; category: "drawer"; owl: 27 }
+  meta { description: "A modern app drawer: tabs, folders, favourites and categories, sorting, grid or list, hidden apps and a settings sheet"; version: "2.4.1"; license: "MIT"; category: "drawer"; owl: 27 }
 
 
   source d = android.drawer
@@ -249,7 +249,7 @@ panel "modern drawer" {
         if a.hasIcon {
           Image { src: a.icon; size: px; tint: mono ? accent : null; label: a.name }
         } else {
-          Text { text: a.initials; fontSize: px * 0.34; color: accent }
+          Text { text: a.initials; fontSize: px * 0.34; color: accent; align: center; fill: width }
         }
       }
       if a.dot {
