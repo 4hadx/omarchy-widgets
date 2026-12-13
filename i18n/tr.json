@@ -5036,12 +5036,28 @@
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
       }
     },
+    "khurramrizvi/moon": {
+      "name": "ay",
+      "description": "Tam ekran, sade, hareketli ASCII ay evresi; canlı ay verileri ve döngü önizlemesiyle",
+      "source": {
+        "name": "moon",
+        "description": "Full-screen minimal ASCII animated moon phase with live lunar telemetry and cycle preview"
+      }
+    },
     "khurramrizvi/omaman": {
       "name": "omaman",
       "description": "Piksel saatli, canlı sistem panelli, uygulama başlatıcılı retro siber arcade ekranı; özgün piksel karakterlerle oynanabilir Omaman labirent oyunu içerir",
       "source": {
         "name": "omaman",
         "description": "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
+      }
+    },
+    "khurramrizvi/solar": {
+      "name": "güneş sistemi",
+      "description": "Sade, hareketli ASCII Güneş Sistemi: her gezegene özel görünüm, dönen uydular, halkalar ve düzenlenebilir gezegen ızgarası",
+      "source": {
+        "name": "solar",
+        "description": "Minimal ASCII animated Solar System with dedicated planet views, rotating moons, rings, and a customizable multi-planet grid"
       }
     },
     "kotyarastih-droid/cat": {

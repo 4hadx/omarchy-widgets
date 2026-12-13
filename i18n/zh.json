@@ -5036,12 +5036,28 @@
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
       }
     },
+    "khurramrizvi/moon": {
+      "name": "月亮",
+      "description": "全屏极简 ASCII 动态月相，显示实时月球数据，并可预览月相周期",
+      "source": {
+        "name": "moon",
+        "description": "Full-screen minimal ASCII animated moon phase with live lunar telemetry and cycle preview"
+      }
+    },
     "khurramrizvi/omaman": {
       "name": "omaman",
       "description": "复古赛博街机风桌面：像素时钟、实时系统面板、应用启动器，以及可玩的 Omaman 迷宫小游戏，角色均为原创像素画",
       "source": {
         "name": "omaman",
         "description": "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
+      }
+    },
+    "khurramrizvi/solar": {
+      "name": "太阳系",
+      "description": "极简 ASCII 动态太阳系：每颗行星都有专属视图，还有环绕的卫星、行星环和可自定义的行星网格",
+      "source": {
+        "name": "solar",
+        "description": "Minimal ASCII animated Solar System with dedicated planet views, rotating moons, rings, and a customizable multi-planet grid"
       }
     },
     "kotyarastih-droid/cat": {
