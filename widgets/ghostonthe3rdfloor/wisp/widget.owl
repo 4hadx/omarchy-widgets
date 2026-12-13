@@ -1,5 +1,5 @@
 widget "wisp" {
-  meta { owl: 13; description: "WISP: an LCD-matrix RAM and swap monitor with PSI, ZRAM, process attribution and export"; version: "1.1"; license: "MIT"; category: "system" }
+  meta { owl: 13; description: "WISP: an LCD-matrix RAM and swap monitor with PSI, ZRAM, process attribution and export"; version: "1.2"; license: "MIT"; category: "system" }
   page: 1
   order: 4
   size: 3x3
@@ -52,7 +52,7 @@ printf '{"total":%s,"available":%s,"free":%s,"buffers":%s,"cached":%s,"shmem":%s
   "$((cached*1024))" "$((shmem*1024))" "$((activeAnon*1024))" "$((inactiveAnon*1024))" \
   "$((slab*1024))" "$((reclaimable*1024))" "$((swapTotal*1024))" "$((swapFree*1024))" \
   "$psin" "$psout" "$pgmaj" "$page" "$psiSome" "$psiFull" "$psiOk" "$zorig" "$zcomp" "$zused"
-""") every 5s json timeout 10s
+""") every 15s json timeout 10s
 
   // Attribute only the four largest RSS processes; smaps_rollup is read at a relaxed interval.
   source top = cmd("""
@@ -68,7 +68,7 @@ for pid in $(ps -eo pid=,rss= --sort=-rss | head -4 | awk '{print $1}'); do
 done
 """) every 30s timeout 10s
 
-  source now = clock every 1s
+  source now = clock every 5s
   state ramLimit = 90 persist
   state alertsOn = true persist
   state anonSamples = [] persist
@@ -87,16 +87,16 @@ done
   let swapUsed = max(0, (stats.swapTotal ?? 0) - (stats.swapFree ?? 0))
   let swapPct = (stats.swapTotal ?? 0) > 0 ? swapUsed / stats.swapTotal * 100 : 0
   let previousStats = prev(stats)
-  let inRate = stats == null || previousStats == null ? 0 : max(0, (stats.psin - previousStats.psin) * stats.page / 5)
-  let outRate = stats == null || previousStats == null ? 0 : max(0, (stats.psout - previousStats.psout) * stats.page / 5)
-  let faultRate = stats == null || previousStats == null ? 0 : max(0, (stats.pgmaj - previousStats.pgmaj) / 5)
+  let inRate = stats == null || previousStats == null ? 0 : max(0, (stats.psin - previousStats.psin) * stats.page / 15)
+  let outRate = stats == null || previousStats == null ? 0 : max(0, (stats.psout - previousStats.psout) * stats.page / 15)
+  let faultRate = stats == null || previousStats == null ? 0 : max(0, (stats.pgmaj - previousStats.pgmaj) / 15)
   let zRatio = (stats.zcomp ?? 0) > 0 ? stats.zorig / stats.zcomp : 0
   let ramHistory = history(usedPct, 36) persist
-  let growthReady = len(anonSamples) >= 12 && last(anonSamples).at > first(anonSamples).at && now - last(anonSamples).at < 15
+  let growthReady = len(anonSamples) >= 12 && last(anonSamples).at > first(anonSamples).at && now - last(anonSamples).at < 45
   let anonGrowth = growthReady ? (last(anonSamples).bytes - first(anonSamples).bytes) * 60 / (last(anonSamples).at - first(anonSamples).at) / 1048576 : 0
   let processes = lines(top).map(line => split(line, "|"))
   // PSI is the ground truth when readable; this proot hides it, so swap I/O and
-  // major faults are the fallback thrash signal. Both are rates over five seconds.
+  // major faults are the fallback thrash signal. Both are rates over fifteen seconds.
   let swapRate = inRate + outRate
   let thrashing = (stats.psiOk ?? 0) == 1
     ? (stats.psiSome ?? 0) >= 5 || (stats.psiFull ?? 0) >= 1
@@ -437,7 +437,7 @@ done
             Text { text: "${round(faultRate)} / sec"; font: mono; fontSize: max(smallFont, screenFont); color: faultRate >= faultLimit ? pressureTint : foreground; align: end; maxLines: 1 }
           }
           Row {
-            Text { text: "3m RAM trend"; font: mono; fontSize: screenFont * 0.78; color: muted; weight: 1; maxLines: 1 }
+            Text { text: "RAM trend"; font: mono; fontSize: screenFont * 0.78; color: muted; weight: 1; maxLines: 1 }
             Text { text: "${round(usedPct)}%"; font: mono; fontSize: screenFont; fontWeight: 700; color: pressureTint; align: end; maxLines: 1 }
           }
           Row {
@@ -445,7 +445,7 @@ done
             Text { text: growthReady ? "${fmtNum(anonGrowth, {digits: 1, sign: true})} MB/min" : "sampling ${len(anonSamples)}/12"; font: mono; fontSize: max(smallFont, screenFont); color: anonGrowth > 50 ? red : foreground; align: end; maxLines: 1 }
           }
           Canvas { fill: width; height: 48 * screenScale
-            let points = range(len(ramHistory)).map((v, i) => {
+            let points = ramHistory.map((v, i) => {
               x: i / 35 * width,
               y: height - v / 100 * height
             })
