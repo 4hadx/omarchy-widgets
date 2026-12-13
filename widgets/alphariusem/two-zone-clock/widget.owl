@@ -2,7 +2,7 @@ widget "two-zone clock" {
   meta {
     owl: 18
     description: "Two time zones on one tile, the date and the weekday, and under each clock its own weather, from the phone's location or a city you pick"
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "time"
   }
@@ -80,7 +80,7 @@ widget "two-zone clock" {
   }
 
   // ---------------------------------------------------------------- time
-  source now = clock every 1s
+  source now = clock every 1m
   // The phone's approximate location; null until the user allows it.
   source here = android.location
 
