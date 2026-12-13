@@ -1,7 +1,7 @@
 widget "auto theme switcher" {
   meta {
     description: "Switches the Omarchy theme at local sunrise and sunset, computed offline"
-    version: "1.4.0"
+    version: "1.4.1"
     license: "MIT"
     category: "system"
     owl: 18
@@ -140,6 +140,8 @@ UNIX_EPOCH_JD = 2440587.5
 DEG = math.pi / 180.0
 
 STYLE_DEFAULT = Path.home() / ".config" / "omalauncher" / "style" / "style.toml"
+# The last sunrise or sunset that was applied, also by a switch made off the widget's page.
+APPLIED_FILE = Path(__file__).resolve().parent / "last-boundary"
 THEME_DIRS = (
     Path.home() / ".config" / "omarchy" / "themes",
     Path.home() / ".local" / "share" / "omarchy" / "themes",
@@ -394,6 +396,20 @@ def read_style_text(path: Path) -> tuple[str | None, str | None]:
         return None, f"cannot read style.toml: {exc}"
 
 
+def read_applied() -> str:
+    try:
+        return APPLIED_FILE.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
+def write_applied(token: str) -> None:
+    try:
+        atomic_write(APPLIED_FILE, token)
+    except OSError:
+        pass
+
+
 def theme_exists(name: str) -> bool:
     safe = sanitize_theme(name)
     if safe is None:
@@ -628,7 +644,9 @@ def compute_status(
     if override_until and int(now.timestamp()) < int(override_until):
         status.skipped = "override"
         return status
-    if last_boundary and last_boundary == token:
+    # An empty last_boundary forces the theme; otherwise each boundary applies once, so a
+    # theme picked by hand stays until the next one.
+    if last_boundary and token in (last_boundary, read_applied()):
         status.skipped = "same-boundary"
         return status
     if desired is None:
@@ -652,6 +670,7 @@ def compute_status(
 
     status.changed = changed
     if not changed:
+        write_applied(token)
         status.applied = True
         status.skipped = "already"
         return status
@@ -663,6 +682,7 @@ def compute_status(
         status.error = f"cannot write style.toml: {exc}"
         return status
 
+    write_applied(token)
     status.applied = True
     status.current = desired
     return status
