@@ -5284,6 +5284,14 @@
         "description": "A broadsheet of the 1890s: Hacker News, BBC World and Arch news in columns, an engraving of the town, the weather as a woodcut, notices as classified ads and fastfetch as the stock tables"
       }
     },
+    "simonschubert/claudia": {
+      "name": "claudia",
+      "description": "夜晚街头的 Claudia，全屏显示：翻牌时钟、当天日程、吊牌上的天气、可搜索应用和询问智能体的输入栏，第二页是你的通知",
+      "source": {
+        "name": "claudia",
+        "description": "Claudia on a night street, full screen: the time on split-flap cells, your day, the weather on a tag, an app and agent prompt, and your notifications on a second page"
+      }
+    },
     "simonschubert/control": {
       "name": "control",
       "description": "任务控制中心：实时 CPU、内存、存储和延迟，可结束的进程、shell、终端、收件箱、手机开关和智能体输入框",

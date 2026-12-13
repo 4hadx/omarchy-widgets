@@ -5284,6 +5284,14 @@
         "description": "A broadsheet of the 1890s: Hacker News, BBC World and Arch news in columns, an engraving of the town, the weather as a woodcut, notices as classified ads and fastfetch as the stock tables"
       }
     },
+    "simonschubert/claudia": {
+      "name": "claudia",
+      "description": "Gece sokağında Claudia, tam ekran: yapraklı panoda saat, günün, etikette hava durumu, uygulama ve ajan için komut satırı, ikinci sayfada bildirimlerin",
+      "source": {
+        "name": "claudia",
+        "description": "Claudia on a night street, full screen: the time on split-flap cells, your day, the weather on a tag, an app and agent prompt, and your notifications on a second page"
+      }
+    },
     "simonschubert/control": {
       "name": "kontrol",
       "description": "Görev kontrol: canlı CPU, bellek, depolama ve gecikme, sonlandırabileceğin süreçler, bir kabuk, bir terminal, gelen kutun, telefon anahtarları ve bir ajan istemi",

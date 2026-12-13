@@ -5284,6 +5284,14 @@
         "description": "A broadsheet of the 1890s: Hacker News, BBC World and Arch news in columns, an engraving of the town, the weather as a woodcut, notices as classified ads and fastfetch as the stock tables"
       }
     },
+    "simonschubert/claudia": {
+      "name": "claudia",
+      "description": "Клаудия на ночной улице во весь экран: время на перекидном табло, ваш день, погода на бирке, строка для приложений и агента, а на второй странице — уведомления",
+      "source": {
+        "name": "claudia",
+        "description": "Claudia on a night street, full screen: the time on split-flap cells, your day, the weather on a tag, an app and agent prompt, and your notifications on a second page"
+      }
+    },
     "simonschubert/control": {
       "name": "центр управления",
       "description": "Центр управления полётами: CPU, память, хранилище и задержка в реальном времени, процессы с завершением, оболочка, терминал, входящие, переключатели телефона и строка для агента",

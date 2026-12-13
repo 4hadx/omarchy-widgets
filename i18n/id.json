@@ -5284,6 +5284,14 @@
         "description": "A broadsheet of the 1890s: Hacker News, BBC World and Arch news in columns, an engraving of the town, the weather as a woodcut, notices as classified ads and fastfetch as the stock tables"
       }
     },
+    "simonschubert/claudia": {
+      "name": "claudia",
+      "description": "Claudia di jalan malam, layar penuh: jam papan flip, agenda harimu, cuaca di label, kolom untuk aplikasi dan agen, serta notifikasimu di halaman kedua",
+      "source": {
+        "name": "claudia",
+        "description": "Claudia on a night street, full screen: the time on split-flap cells, your day, the weather on a tag, an app and agent prompt, and your notifications on a second page"
+      }
+    },
     "simonschubert/control": {
       "name": "kendali",
       "description": "Mission control: CPU, memori, penyimpanan, dan latensi live, proses yang bisa di-kill, shell, terminal, kotak masukmu, sakelar ponsel, dan prompt agen",
