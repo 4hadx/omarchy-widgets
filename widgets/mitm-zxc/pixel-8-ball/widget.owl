@@ -1,13 +1,16 @@
-widget "Magic 8-Ball" {
-  meta { owl: 19; description: "A hand-drawn pixel-art Magic 8-Ball with an animated answer reveal"; version: "1.1"; license: "MIT"; category: "fun" }
-  requires { pacman: [] }
+widget "pixel 8-ball" {
+  meta { owl: 19; description: "A hand-drawn pixel-art 8-ball: ask it a question, tap it and it fades in an answer"; version: "1.2"; license: "MIT"; category: "fun" }
   size: 3x4
   minSize: 2x3
   padding: 0
-  fps: 50
+  // 30 while it shakes and the answer fades in or out, a trickle while nothing moves.
+  fps: moving ? 30 : 5
 
   let pixelFont = "https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/PressStart2P-Regular.ttf"
-  source now = clock every 20ms
+  // The ball is the same dark lacquer on every theme; only the tile around it follows the theme.
+  let ink = #14151f
+  let lit = #eef0f7
+  let grey = #6b7086
   let ballSize = min(tileWidth ?? 240, (tileHeight ?? 320) - 48)
 
   // began == 0 is the clean idle state. All later phases are derived from elapsed time,
@@ -15,8 +18,9 @@ widget "Magic 8-Ball" {
   state began = 0
   state category = 0
   state phrase = 0
-  let elapsed = began == 0 ? 0 : max(now - began, 0)
+  let elapsed = began == 0 ? 0 : max(time - began, 0)
   let idle = began == 0 || elapsed >= 23.2
+  let moving = began > 0 && elapsed < 3.4
   let shaking = began > 0 && elapsed < 1.45
   let fadeT = clamp(elapsed / 1.45, 0, 1)
   let fadeEase = fadeT * fadeT * fadeT * (fadeT * (fadeT * 6 - 15) + 10)
@@ -57,20 +61,20 @@ widget "Magic 8-Ball" {
   Column {
     fill: true
     gap: 0
-    background: color0
+    background: background
     Box {
       height: 34
       fill: width
       align: center
-      background: color0
-      Text { text: "MAGIC 8-BALL"; font: pixelFont; fontSize: 8; color: foreground; align: center; maxLines: 1 }
+      background: background
+      Text { text: "8-BALL"; font: pixelFont; fontSize: 8; color: foreground; align: center; maxLines: 1 }
     }
     Box {
       weight: 1
       fill: true
       align: center
       onTap: {
-        began = now
+        began = time
         // Category and phrase are independent draws: each category has exactly 1/3 odds.
         category = random(3)
         phrase = random(100)
@@ -87,10 +91,10 @@ widget "Magic 8-Ball" {
         translate(wobble, shaking ? sin(time * 53) * 1.1 : 0) {
           rotate(tilt, cx, cy) {
             // Near-black lacquer, shaded in hard pixel-sized bands instead of a blue disk.
-            circle(cx, cy + unit * 0.7, unit * 21, fill: mix(color0, muted, 0.24))
-            circle(cx, cy, unit * 19.8, fill: mix(color0, muted, 0.2))
-            circle(cx - unit * 1.4, cy - unit * 1.8, unit * 18.1, fill: mix(color0, blue, 0.1))
-            circle(cx - unit * 3.2, cy - unit * 4.2, unit * 14.8, fill: mix(color0, muted, 0.13))
+            circle(cx, cy + unit * 0.7, unit * 21, fill: mix(ink, grey, 0.24))
+            circle(cx, cy, unit * 19.8, fill: mix(ink, grey, 0.2))
+            circle(cx - unit * 1.4, cy - unit * 1.8, unit * 18.1, fill: mix(ink, blue, 0.1))
+            circle(cx - unit * 3.2, cy - unit * 4.2, unit * 14.8, fill: mix(ink, grey, 0.13))
             // Hand-placed pixel hatch marks, edge shade, and angular lacquer highlights.
             sprite([
               "....hhhh...............", "...hhhhhh..............", "..hhh..................", "..hh...................",
@@ -99,38 +103,38 @@ widget "Magic 8-Ball" {
               ".......................", ".......................", ".......................", ".......................",
               ".......................", ".......................", ".......................", ".......................",
               ".......................", ".......................", ".......................", "......................."
-            ], cx - unit * 18, cy - unit * 18, unit * 1.5, palette: {h: alpha(mix(foreground, blue, 0.62), 0.28)})
-            sprite([".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", "...............dd..dd...", "...............dd..dd...", ".................dd......"], cx - unit * 18, cy - unit * 18, unit * 1.5, palette: {d: alpha(color0, 0.38)})
-            rect(cx - unit * 12, cy - unit * 13, unit * 4, unit, fill: alpha(foreground, 0.32))
-            rect(cx - unit * 14, cy - unit * 11, unit, unit * 2, fill: alpha(foreground, 0.2))
-            rect(cx + unit * 12, cy - unit * 7, unit, unit * 4, fill: alpha(color0, 0.46))
-            rect(cx + unit * 14, cy + unit * 4, unit, unit * 5, fill: alpha(color0, 0.52))
-            rect(cx - unit * 12, cy + unit * 13, unit * 4, unit, fill: alpha(foreground, 0.1))
+            ], cx - unit * 18, cy - unit * 18, unit * 1.5, palette: {h: alpha(mix(lit, blue, 0.62), 0.28)})
+            sprite([".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", ".......................", "...............dd..dd...", "...............dd..dd...", ".................dd......"], cx - unit * 18, cy - unit * 18, unit * 1.5, palette: {d: alpha(ink, 0.38)})
+            rect(cx - unit * 12, cy - unit * 13, unit * 4, unit, fill: alpha(lit, 0.32))
+            rect(cx - unit * 14, cy - unit * 11, unit, unit * 2, fill: alpha(lit, 0.2))
+            rect(cx + unit * 12, cy - unit * 7, unit, unit * 4, fill: alpha(ink, 0.46))
+            rect(cx + unit * 14, cy + unit * 4, unit, unit * 5, fill: alpha(ink, 0.52))
+            rect(cx - unit * 12, cy + unit * 13, unit * 4, unit, fill: alpha(lit, 0.1))
 
             // The classic white badge fades as one unit with its chunky black 8.
             if idle || eightAlpha > 0 {
               layer(eightAlpha) {
-                circle(cx, cy - unit * 1.5, unit * 9.2, fill: mix(foreground, muted, 0.2))
-                circle(cx, cy - unit * 1.5, unit * 8.3, fill: foreground)
-                sprite([".bbb.", "b...b", "b...b", ".bbb.", "b...b", "b...b", ".bbb."], cx - unit * 3.5, cy - unit * 5, unit * 1.4, palette: {b: color0})
+                circle(cx, cy - unit * 1.5, unit * 9.2, fill: mix(lit, grey, 0.2))
+                circle(cx, cy - unit * 1.5, unit * 8.3, fill: lit)
+                sprite([".bbb.", "b...b", "b...b", ".bbb.", "b...b", "b...b", ".bbb."], cx - unit * 3.5, cy - unit * 5, unit * 1.4, palette: {b: ink})
               }
             }
 
             // A round, pixel-edged answer lens echoes the white 8 badge.
             if answerAlpha > 0 {
               layer(answerAlpha) {
-                circle(cx, cy - unit * 1.5, unit * 13.2, fill: mix(color0, muted, 0.5))
-                circle(cx, cy - unit * 1.7, unit * 12.2, fill: mix(blue, color0, 0.34))
-                circle(cx, cy - unit * 1.9, unit * 10.8, fill: mix(blue, color0, 0.16))
+                circle(cx, cy - unit * 1.5, unit * 13.2, fill: mix(ink, grey, 0.5))
+                circle(cx, cy - unit * 1.7, unit * 12.2, fill: mix(blue, ink, 0.34))
+                circle(cx, cy - unit * 1.9, unit * 10.8, fill: mix(blue, ink, 0.16))
                 // Small square highlights make the glass read as pixel art, not a flat button.
-                rect(cx - unit * 7, cy - unit * 9, unit * 3, unit, fill: alpha(foreground, 0.3))
-                rect(cx - unit * 9, cy - unit * 7, unit, unit * 2, fill: alpha(foreground, 0.18))
-                rect(cx + unit * 8, cy + unit * 3, unit, unit * 4, fill: alpha(color0, 0.35))
+                rect(cx - unit * 7, cy - unit * 9, unit * 3, unit, fill: alpha(lit, 0.3))
+                rect(cx - unit * 9, cy - unit * 7, unit, unit * 2, fill: alpha(lit, 0.18))
+                rect(cx + unit * 8, cy + unit * 3, unit, unit * 4, fill: alpha(ink, 0.35))
                 let longestAnswerLine = max(len(answerLines[0]), max(len(answerLines[1]), len(answerLines[2])))
                 let answerSize = longestAnswerLine <= 3 && answerLines[1] == "" && answerLines[2] == "" ? 23 : longestAnswerLine > 15 ? 9 : longestAnswerLine > 11 ? 10 : 14
-                text(answerLines[0], cx, cy - (answerLines[2] != "" ? unit * 3.8 : unit * 2.2), size: answerSize, align: center, font: pixelFont, color: mix(cyan, foreground, 0.08), bold: true)
-                if answerLines[1] != "" { text(answerLines[1], cx, cy + (answerLines[2] != "" ? 0 : unit * 2.4), size: answerSize, align: center, font: pixelFont, color: mix(cyan, foreground, 0.08), bold: true) }
-                if answerLines[2] != "" { text(answerLines[2], cx, cy + unit * 3.8, size: answerSize, align: center, font: pixelFont, color: mix(cyan, foreground, 0.08), bold: true) }
+                text(answerLines[0], cx, cy - (answerLines[2] != "" ? unit * 3.8 : unit * 2.2), size: answerSize, align: center, font: pixelFont, color: mix(lit, cyan, 0.2), bold: true)
+                if answerLines[1] != "" { text(answerLines[1], cx, cy + (answerLines[2] != "" ? 0 : unit * 2.4), size: answerSize, align: center, font: pixelFont, color: mix(lit, cyan, 0.2), bold: true) }
+                if answerLines[2] != "" { text(answerLines[2], cx, cy + unit * 3.8, size: answerSize, align: center, font: pixelFont, color: mix(lit, cyan, 0.2), bold: true) }
               }
             }
           }
