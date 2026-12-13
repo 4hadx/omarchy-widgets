@@ -4,19 +4,19 @@ widget "desk bot" {
   meta {
     owl: 23
     description: "Minimalist kaomoji desk-robot with 80%-capped battery bar and smart mood states"
-    version: "1.0"
+    version: "1.0.1"
     license: "MIT"
     category: "system"
   }
   requires { pacman: ["iproute2"] }
 
-  // Event-driven Android broadcasts + low-frequency 2m clock/network check (zero battery drain)
+  // Event-driven Android broadcasts + a low-frequency clock (2m) and network check (5m)
   source bat = android.battery
   source media = android.media
   source modes = android.modes
   source sim = android.sim
   source now = clock every 2m
-  source netUp = cmd("ip -o addr show scope global 2>/dev/null | grep -q 'scope global' && echo 1 || echo 0") every 2m
+  source netUp = cmd("ip -o addr show scope global 2>/dev/null | grep -q 'scope global' && echo 1 || echo 0") every 5m
 
   state tapSeed = 0
 
@@ -50,11 +50,11 @@ widget "desk bot" {
     : (!plugged && (hour == 23 || hour == 0 || hour == 5 || hour == 6)) ? "sleep"
     : "normal"
 
-  // Crisp purple palette + semantic colors
-  let lavender = #b4befe
-  let electricPurple = #c084fc
-  let richPurple = #cba6f7
-  let dimLavender = #8b80b6
+  // Purples from the theme, so they read on light and dark ones, + semantic colors
+  let lavender = mix(foreground, purple, 0.35)
+  let electricPurple = bright_magenta
+  let richPurple = purple
+  let dimLavender = mix(purple, muted, 0.5)
 
   let moodColor = mood == "hot" ? mix(bright_red, orange, 0.35)
     : mood == "low" ? (hash(tick, 2) >= 0.5 ? bright_red : orange)
