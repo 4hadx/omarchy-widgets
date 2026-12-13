@@ -12,7 +12,7 @@ Give Surco a 4 × 4 space, start a track in Spotify, then tap the record if prom
 - Tap the display to open Spotify. Tap the clock to switch between elapsed and remaining time. Tap the scale to seek when the player allows it.
 - Tap the crossed arrows to shuffle. Swipe up on that key for Smart Shuffle. Available actions depend on the session. Surco opens the player if the requested action is unavailable.
 - Switch between 33⅓ and 45 rpm to adjust the visual speed. Audio playback stays at its original speed.
-- Slide the control at the bottom left to choose ivory, OH NO SYZYGY!, EVA 01, rose, the Oma theme (A) or album colors (record). The last setting uses Android 13 or later and falls back to the Oma theme without artwork or shader support.
+- Slide the control at the bottom left to choose ivory, OH NO SYZYGY!, Violet, rose, the Oma theme (A) or album colors (record). The last setting uses Android 13 or later and falls back to the Oma theme without artwork or shader support.
 
 The previews use original sample artwork and simulated playback. The themed previews show the slider in position A.
 

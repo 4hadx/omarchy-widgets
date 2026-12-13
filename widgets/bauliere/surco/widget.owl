@@ -25,7 +25,7 @@ widget "Surco" {
   minSize: 3x3
   padding: 0
   background: transparent
-  meta { owl: 23; version: "1.2.1"; category: "media"; license: "MIT"; description: "Every Spotify track gets its own vinyl. Watch the arm lift and a new record slide in. Match the turntable to the album art or your theme. github.com/Bauliere" }
+  meta { owl: 23; version: "1.2.2"; category: "media"; license: "MIT"; description: "Every Spotify track gets its own vinyl. Watch the arm lift and a new record slide in. Match the turntable to the album art or your theme." }
   strings {
     es {
       sleeve: "Portada del álbum"
@@ -96,7 +96,7 @@ widget "Surco" {
   let currentLabel = loaded ? (countdown ? "−" : "") + "${floor(seconds/60)}:${pad(seconds%60,2,'0')}" : "–:––"
   let lengthLabel = total > 0 ? "${floor(total/60)}:${pad(floor(total)%60,2,'0')}" : "–:––"
 
-  let paintNames = [str.ivory,"OH NO SYZYGY!","EVA 01",str.rose,str.automatic,str.sleeve]
+  let paintNames = [str.ivory,"OH NO SYZYGY!","Violet",str.rose,str.automatic,str.sleeve]
   let tops = [#f4f2e9,#432b43,#8653c0,#ffdae2,mix(background,accent,0.22),mix(mix(background,accent,0.22),#000000,0.49)]
   let bases = [#d7d4ca,#25192a,#402462,#da8fa7,background,mix(background,#000000,0.58)]
   let lights = [#f75c23,#aa324c,#adf65c,#b52f62,mix(accent,#ffffff,0.28),mix(accent,#ffffff,0.49)]
@@ -128,7 +128,9 @@ widget "Surco" {
   let onRecord = playing && phase == 0
   let targetSpeed = onRecord ? (fast ? 270 : 200) : 0
   let moving = playing || speed > 0 || arm > 0 || phase != 0 || flash > 0 || tip > 0
-  fps: moving ? (modes.saver ? 12 : 30) : 1
+  // Just spinning needs fewer frames than the arm or a record on the move.
+  let spinning = onRecord && speed == targetSpeed && arm >= 1 && flash == 0 && tip == 0 && finger < 0
+  fps: moving ? (modes.saver ? 10 : spinning ? 20 : 30) : 1
 
   on track {
     if value == "" || old == "" {
