@@ -2,7 +2,7 @@ face "omaman" {
   meta {
     owl: 23
     description: "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
-    version: "1.1"
+    version: "1.2"
     license: "MIT"
     category: "fun"
   }
@@ -43,6 +43,9 @@ face "omaman" {
   let flareOrange = #ff8c00
   let powerPink = #ff3ea5
   let shardIce = #b8f4ff
+  // Text on the fixed dark ground, so it reads in light themes too
+  let inkLight = #c0caf5
+  let inkDim = #7a84b0
   let stunnedBlue = #2550ff
 
   // Layout responsiveness
@@ -470,7 +473,7 @@ face "omaman" {
   }
 
   // Reusable retro pixel label
-  component Px(label, size = 8, tint = foreground, alignText = "start") {
+  component Px(label, size = 8, tint = inkLight, alignText = "start") {
     Text {
       text: label
       font: press
@@ -496,7 +499,7 @@ face "omaman" {
         align: center
         Px { label: title; size: 7; tint: tint }
         Spacer { weight: 1 }
-        Px { label: val; size: 9; tint: foreground }
+        Px { label: val; size: 9; tint: inkLight }
       }
 
       // Segmented retro LED bar
@@ -512,7 +515,7 @@ face "omaman" {
         }
       }
 
-      Px { label: subVal; size: 6; tint: muted }
+      Px { label: subVal; size: 6; tint: inkDim }
     }
   }
 
@@ -532,21 +535,21 @@ face "omaman" {
           weight: 1
           gap: 2
           Px { label: "OMAMAN"; size: 7; tint: now % 2 == 0 ? heroMint : alpha(heroMint, 0.45) }
-          Px { label: pad(score, 6, "0"); size: 8; tint: foreground }
+          Px { label: pad(score, 6, "0"); size: 8; tint: inkLight }
         }
         Column {
           weight: 1
           align: center
           gap: 2
           Px { label: "HIGH SCORE"; size: 7; tint: heroGold; alignText: "center" }
-          Px { label: pad(best, 6, "0"); size: 8; tint: foreground; alignText: "center" }
+          Px { label: pad(best, 6, "0"); size: 8; tint: inkLight; alignText: "center" }
         }
         Column {
           weight: 1
           align: end
           gap: 2
           Px { label: "SECTOR"; size: 7; tint: bugCyan; alignText: "end" }
-          Px { label: pad(level, 2, "0"); size: 8; tint: foreground; alignText: "end" }
+          Px { label: pad(level, 2, "0"); size: 8; tint: inkLight; alignText: "end" }
         }
       }
 
@@ -895,19 +898,19 @@ face "omaman" {
             text: "${media.title ?? "PLAYING"}${media.artist ? " - ${media.artist}" : ""}"
             font: press
             fontSize: 7
-            color: foreground
+            color: inkLight
             maxLines: 1
             weight: 1
           }
           Px { label: "||"; size: 7; tint: heroGold }
         } else {
           Px { label: "MSG ${pad(notifCount, 2, "0")}"; size: 7; tint: glitchViolet }
-          Px { label: "·"; size: 7; tint: muted }
+          Px { label: "·"; size: 7; tint: inkDim }
           Text {
             text: "CPU ${sys.cpu.cores ?? 8}C · ${upper(sys.theme ?? "ARCADE")}"
             font: press
             fontSize: 7
-            color: muted
+            color: inkDim
             maxLines: 1
             weight: 1
           }
@@ -981,7 +984,7 @@ face "omaman" {
               text: upper(a.name)
               font: press
               fontSize: 6
-              color: foreground
+              color: inkLight
               align: center
               maxLines: 1
             }
@@ -1008,7 +1011,7 @@ face "omaman" {
         Row {
           gap: 6
           align: center
-          Px { label: "LIVES"; size: 7; tint: muted }
+          Px { label: "LIVES"; size: 7; tint: inkDim }
           Canvas {
             width: 66
             height: 16
@@ -1048,7 +1051,7 @@ face "omaman" {
           borderColor: wantDir == 3 ? heroMint : wallGlow
           radius: 4 * corners
           onPress: { wantDir = 3; haptic("light") }
-          Px { label: "▲"; size: 11; tint: wantDir == 3 ? heroMint : foreground; alignText: "center" }
+          Px { label: "▲"; size: 11; tint: wantDir == 3 ? heroMint : inkLight; alignText: "center" }
         }
         Row {
           gap: 6
@@ -1061,7 +1064,7 @@ face "omaman" {
             borderColor: wantDir == 2 ? heroMint : wallGlow
             radius: 4 * corners
             onPress: { wantDir = 2; haptic("light") }
-            Px { label: "◀"; size: 11; tint: wantDir == 2 ? heroMint : foreground; alignText: "center" }
+            Px { label: "◀"; size: 11; tint: wantDir == 2 ? heroMint : inkLight; alignText: "center" }
           }
           Box {
             width: 48
@@ -1072,7 +1075,7 @@ face "omaman" {
             borderColor: wantDir == 1 ? heroMint : wallGlow
             radius: 4 * corners
             onPress: { wantDir = 1; haptic("light") }
-            Px { label: "▼"; size: 11; tint: wantDir == 1 ? heroMint : foreground; alignText: "center" }
+            Px { label: "▼"; size: 11; tint: wantDir == 1 ? heroMint : inkLight; alignText: "center" }
           }
           Box {
             width: 48
@@ -1083,7 +1086,7 @@ face "omaman" {
             borderColor: wantDir == 0 ? heroMint : wallGlow
             radius: 4 * corners
             onPress: { wantDir = 0; haptic("light") }
-            Px { label: "▶"; size: 11; tint: wantDir == 0 ? heroMint : foreground; alignText: "center" }
+            Px { label: "▶"; size: 11; tint: wantDir == 0 ? heroMint : inkLight; alignText: "center" }
           }
         }
       }
