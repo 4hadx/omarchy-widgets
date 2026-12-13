@@ -2,7 +2,7 @@ face "omaman" {
   meta {
     owl: 23
     description: "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
-    version: "1.0"
+    version: "1.1"
     license: "MIT"
     category: "fun"
   }
@@ -12,7 +12,7 @@ face "omaman" {
   page: -2
   statusBar: false
   lock: playing
-  fps: playing ? 30 : modes.saver ? 10 : 20
+  fps: playing ? 30 : modes.saver ? 8 : 12
   padding: 0
   background: #050712
 
@@ -20,7 +20,7 @@ face "omaman" {
   source now = clock every 1s
   source bat = android.battery
   source sys = android.system every 5s
-  source net = android.network every 2s
+  source net = android.network every 5s
   source notif = android.notifications
   source media = android.media
   source alarm = android.alarm
