@@ -13,12 +13,12 @@ face "cat" {
   edge: true
   padding: 0
   statusBar: false
-  fps: modes.saver ? 10 : (chase ? 30 : 20)
+  fps: modes.saver || asleep ? 10 : (chase ? 30 : 20)
 
   meta {
     owl: 23
     description: "A ginger pixel kitten from above: pointed ears, striped back, white paws. It strolls on its own, chases and eats mice your taps release, purrs when petted, and sleeps with z's overhead"
-    version: "10.7"
+    version: "10.8"
     license: "MIT"
     category: "pets"
   }
