@@ -168,6 +168,14 @@
         "description": "Live Claude Code sessions and running subagents"
       }
     },
+    "alphariusem/two-zone-clock": {
+      "name": "jam dua zona",
+      "description": "Dua zona waktu dalam satu petak, tanggal dan hari, serta cuaca masing-masing di bawah tiap jam, dari lokasi ponsel atau kota pilihanmu",
+      "source": {
+        "name": "two-zone clock",
+        "description": "Two time zones on one tile, the date and the weekday, and under each clock its own weather, from the phone's location or a city you pick"
+      }
+    },
     "amirinanto-r37/go-limit": {
       "name": "go limit",
       "description": "Pemakaian OpenCode Go per model: cincin 5 jam, mingguan, dan bulanan terhadap batas model, sisa kredit, sparkline biaya. Diperkirakan dari database opencode lokal.",
@@ -294,6 +302,22 @@
       "source": {
         "name": "omatv remote",
         "description": "A remote for an Android TV or Google TV box over the TV's own remote-control service: pair once, then drive it from the tile"
+      }
+    },
+    "bauliere/meimei": {
+      "name": "Meimei",
+      "description": "Macan tutul salju mungil yang mengingat kunjungan dan makanan favoritmu di ponsel. Elus, ajak main, dan kumpulkan 14 penampilan di lima pemandangan.",
+      "source": {
+        "name": "Meimei",
+        "description": "A pocket snow leopard who remembers your visits and favorite meals locally. Pet, play and collect 14 looks across five landscapes."
+      }
+    },
+    "bauliere/surco": {
+      "name": "Surco",
+      "description": "Setiap lagu Spotify punya piringan hitamnya sendiri. Lihat lengan terangkat dan piringan baru masuk. Sesuaikan pemutarnya dengan sampul album atau temamu.",
+      "source": {
+        "name": "Surco",
+        "description": "Every Spotify track gets its own vinyl. Watch the arm lift and a new record slide in. Match the turntable to the album art or your theme."
       }
     },
     "bekkenes/network": {
@@ -984,6 +1008,14 @@
         "description": "Folder of Android apps: pages with their own titles and picks, theme-tinted icons, up to 6 columns, a labels toggle, custom border and corners, and optional duplicate/sync buttons."
       }
     },
+    "ghostonthe3rdfloor/ghostweather": {
+      "name": "ghostweather",
+      "description": "Cuaca gaya dot matrix: kondisi saat ini, empat jam ke depan, radar, 24 jam, dan pengaturan, dengan animasi halus. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in.",
+      "source": {
+        "name": "ghostweather",
+        "description": "Dot-matrix weather: current conditions, a four-hour outlook, radar, 24 hours and settings, with subtle animated weather effects. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in."
+      }
+    },
     "ghostonthe3rdfloor/omarcharium-plus": {
       "name": "omarcharium plus",
       "description": "Karang terminal Omarcharium di layar utamamu: delapan spesies tropis ASCII, kelp, koral, dan gelembung. Ketuk untuk menyelam",
@@ -1006,6 +1038,14 @@
       "source": {
         "name": "widget-drain-optimized",
         "description": "Battery drain per widget, optimized: shared command cost counted once, no-op recalculations skipped. Tap to inspect the model and benchmark commands"
+      }
+    },
+    "ghostonthe3rdfloor/wisp": {
+      "name": "wisp",
+      "description": "WISP: pemantau RAM dan swap bergaya matriks LCD dengan PSI, ZRAM, pemakaian per proses, dan ekspor",
+      "source": {
+        "name": "wisp",
+        "description": "WISP: an LCD-matrix RAM and swap monitor with PSI, ZRAM, process attribution and export"
       }
     },
     "gitlorcan/fullscan": {
@@ -1696,6 +1736,14 @@
         "description": "Reel-to-reel deck with Hi-Fi and 12 FPS Pixel modes, circular scrubbing, dual VU meters, and optional VisBridge spectrum."
       }
     },
+    "lev333-loh/split-flap": {
+      "name": "papan split-flap",
+      "description": "Papan split-flap mekanis: jam, tanggal, cuaca, acara kalender, dan tugas. Ketuk untuk prakiraan dan pilihan tampilan. Tanpa lokasi, kotamu dicari lewat IP (geojs.io)",
+      "source": {
+        "name": "split-flap",
+        "description": "Mechanical split-flap day board: time, date, weather, calendar events and quick tasks. Tap for the forecast and finishes. With no location set, it finds your city by IP (geojs.io)"
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Pemakaian akun OpenCode Go: bar 5 jam, mingguan, dan bulanan dengan persentase dari Go dan waktu sampai reset. Ketuk untuk batas bulanan tiap model.",
@@ -1878,6 +1926,14 @@
       "source": {
         "name": "sysmon",
         "description": "Real-time system overview: CPU, memory, swap, disk, battery, network, VPN; VPN button for the Happ app"
+      }
+    },
+    "mazefakaster-creator/ads-income": {
+      "name": "pendapatan iklan",
+      "description": "Pendapatan Jaringan Periklanan Yandex: hari ini dan kemarin, bulan ini dan perkiraan, pendapatan, klik, dan tayangan per hari",
+      "source": {
+        "name": "ads income",
+        "description": "Yandex Advertising Network income: today and yesterday, month and forecast, income, clicks and impressions by day"
       }
     },
     "meaniegit/otter": {
@@ -4724,6 +4780,14 @@
         "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
       }
     },
+    "bauliere/syzygy": {
+      "name": "SYZYGY",
+      "description": "Pita fosfor yang bergerak di kaca lengkung. Ketuk untuk mencari saluran baru.",
+      "source": {
+        "name": "SYZYGY",
+        "description": "Moving ribbons of phosphor on curved glass. Tap to tune a new channel."
+      }
+    },
     "breakneck-git/phosphor-deck": {
       "name": "dek fosfor",
       "description": "Kalender, Gmail, sesi Claude Code dan OpenCode, pengukur ponsel, dan terminal di layar CRT komputer pergelangan yang menyala, dengan tab.",
@@ -4972,6 +5036,22 @@
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
       }
     },
+    "khurramrizvi/omaman": {
+      "name": "omaman",
+      "description": "Tampilan arkade siber retro dengan jam piksel, dasbor sistem langsung, peluncur aplikasi, dan gim mini labirin Omaman dengan karakter piksel orisinal",
+      "source": {
+        "name": "omaman",
+        "description": "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
+      }
+    },
+    "kotyarastih-droid/cat": {
+      "name": "kucing",
+      "description": "Anak kucing oranye piksel dari atas: telinga runcing, punggung belang, kaki putih. Berjalan sendiri, mengejar tikus yang muncul saat kamu mengetuk, mendengkur saat dielus, dan tidur dengan huruf z",
+      "source": {
+        "name": "cat",
+        "description": "A ginger pixel kitten from above: pointed ears, striped back, white paws. It strolls on its own, chases and eats mice your taps release, purrs when petted, and sleeps with z's overhead"
+      }
+    },
     "landonthegr8/cockpit": {
       "name": "kokpit",
       "description": "Kokpit Linux: beban CPU dan clock live tiap core, memori dan swap, penyimpanan, throughput jaringan, dan proses teratas, dengan ketuk ke btop",
@@ -5042,6 +5122,14 @@
       "source": {
         "name": "RONIN",
         "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
+    "monomcz/shell-page": {
+      "name": "halaman shell",
+      "description": "Satu halaman penuh yang isinya hanya terminal",
+      "source": {
+        "name": "shell page",
+        "description": "A whole page that is just a terminal"
       }
     },
     "omm687/agent-workspace": {
@@ -5350,6 +5438,14 @@
     }
   },
   "panels": {
+    "bloknayrb/categorized-drawer": {
+      "name": "laci berkategori",
+      "description": "Laci aplikasi: A sampai Z dengan strip huruf, menurut tanggal pasang, atau satu folder per kategori. Dengan widget app categories, nama aplikasi baru dikirim ke Anthropic lewat Claude Code",
+      "source": {
+        "name": "categorized drawer",
+        "description": "The app drawer, A to Z beside a letter strip, by install date, or a folder per category. With the app categories widget, new apps' names go to Anthropic through Claude Code"
+      }
+    },
     "dep/logical": {
       "name": "logical",
       "description": "Geser ke atas untuk aplikasi yang paling sering dipakai, yang terbaru, lalu semua aplikasi per huruf, dengan favorit dekat di atas bilah",

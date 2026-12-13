@@ -168,6 +168,14 @@
         "description": "Live Claude Code sessions and running subagents"
       }
     },
+    "alphariusem/two-zone-clock": {
+      "name": "reloj de dos zonas",
+      "description": "Dos zonas horarias en un mosaico, la fecha y el día de la semana, y bajo cada reloj su propio tiempo, según la ubicación del teléfono o la ciudad que elijas",
+      "source": {
+        "name": "two-zone clock",
+        "description": "Two time zones on one tile, the date and the weekday, and under each clock its own weather, from the phone's location or a city you pick"
+      }
+    },
     "amirinanto-r37/go-limit": {
       "name": "go limit",
       "description": "Uso de OpenCode Go por modelo: anillos de 5 horas, semanal y mensual frente a los límites del modelo, crédito restante y minigráfico de coste. Estimado de la base de datos local de opencode.",
@@ -294,6 +302,22 @@
       "source": {
         "name": "omatv remote",
         "description": "A remote for an Android TV or Google TV box over the TV's own remote-control service: pair once, then drive it from the tile"
+      }
+    },
+    "bauliere/meimei": {
+      "name": "Meimei",
+      "description": "Un leopardo de las nieves de bolsillo que recuerda en tu teléfono tus visitas y comidas favoritas. Acarícialo, juega y colecciona 14 aspectos en cinco paisajes.",
+      "source": {
+        "name": "Meimei",
+        "description": "A pocket snow leopard who remembers your visits and favorite meals locally. Pet, play and collect 14 looks across five landscapes."
+      }
+    },
+    "bauliere/surco": {
+      "name": "Surco",
+      "description": "Cada canción de Spotify tiene su propio vinilo. Mira cómo se levanta el brazo y entra un disco nuevo. Combina el tocadiscos con la portada o con tu tema.",
+      "source": {
+        "name": "Surco",
+        "description": "Every Spotify track gets its own vinyl. Watch the arm lift and a new record slide in. Match the turntable to the album art or your theme."
       }
     },
     "bekkenes/network": {
@@ -984,6 +1008,14 @@
         "description": "Folder of Android apps: pages with their own titles and picks, theme-tinted icons, up to 6 columns, a labels toggle, custom border and corners, and optional duplicate/sync buttons."
       }
     },
+    "ghostonthe3rdfloor/ghostweather": {
+      "name": "ghostweather",
+      "description": "El tiempo en matriz de puntos: estado actual, próximas cuatro horas, radar, 24 horas y ajustes, con animaciones sutiles. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in.",
+      "source": {
+        "name": "ghostweather",
+        "description": "Dot-matrix weather: current conditions, a four-hour outlook, radar, 24 hours and settings, with subtle animated weather effects. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in."
+      }
+    },
     "ghostonthe3rdfloor/omarcharium-plus": {
       "name": "omarcharium plus",
       "description": "El arrecife de terminal de Omarcharium en tu inicio: ocho especies tropicales en ASCII, algas, coral y burbujas. Toca para sumergirte",
@@ -1006,6 +1038,14 @@
       "source": {
         "name": "widget-drain-optimized",
         "description": "Battery drain per widget, optimized: shared command cost counted once, no-op recalculations skipped. Tap to inspect the model and benchmark commands"
+      }
+    },
+    "ghostonthe3rdfloor/wisp": {
+      "name": "wisp",
+      "description": "WISP: monitor de RAM y swap en matriz LCD con PSI, ZRAM, consumo por proceso y exportación",
+      "source": {
+        "name": "wisp",
+        "description": "WISP: an LCD-matrix RAM and swap monitor with PSI, ZRAM, process attribution and export"
       }
     },
     "gitlorcan/fullscan": {
@@ -1696,6 +1736,14 @@
         "description": "Reel-to-reel deck with Hi-Fi and 12 FPS Pixel modes, circular scrubbing, dual VU meters, and optional VisBridge spectrum."
       }
     },
+    "lev333-loh/split-flap": {
+      "name": "panel de aletas",
+      "description": "Panel mecánico de aletas: hora, fecha, tiempo, calendario y tareas rápidas. Toca para ver el pronóstico y los acabados. Sin ubicación, busca tu ciudad por IP (geojs.io)",
+      "source": {
+        "name": "split-flap",
+        "description": "Mechanical split-flap day board: time, date, weather, calendar events and quick tasks. Tap for the forecast and finishes. With no location set, it finds your city by IP (geojs.io)"
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "Uso de tu cuenta de OpenCode Go: barras de 5 horas, semanal y mensual con los porcentajes que indica Go y el tiempo hasta cada reinicio. Toca para ver el límite mensual de cada modelo.",
@@ -1878,6 +1926,14 @@
       "source": {
         "name": "sysmon",
         "description": "Real-time system overview: CPU, memory, swap, disk, battery, network, VPN; VPN button for the Happ app"
+      }
+    },
+    "mazefakaster-creator/ads-income": {
+      "name": "ingresos por anuncios",
+      "description": "Ingresos de la red publicitaria de Yandex: hoy y ayer, mes y previsión, ingresos, clics e impresiones por día",
+      "source": {
+        "name": "ads income",
+        "description": "Yandex Advertising Network income: today and yesterday, month and forecast, income, clicks and impressions by day"
       }
     },
     "meaniegit/otter": {
@@ -4724,6 +4780,14 @@
         "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
       }
     },
+    "bauliere/syzygy": {
+      "name": "SYZYGY",
+      "description": "Cintas de fósforo en movimiento sobre vidrio curvo. Toca para sintonizar otro canal.",
+      "source": {
+        "name": "SYZYGY",
+        "description": "Moving ribbons of phosphor on curved glass. Tap to tune a new channel."
+      }
+    },
     "breakneck-git/phosphor-deck": {
       "name": "consola de fósforo",
       "description": "Calendario, Gmail, sesiones de Claude Code y OpenCode, indicadores del teléfono y una terminal en una pantalla CRT luminosa de ordenador de muñeca con pestañas.",
@@ -4972,6 +5036,22 @@
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
       }
     },
+    "khurramrizvi/omaman": {
+      "name": "omaman",
+      "description": "Pantalla ciberarcade retro con reloj de píxeles, panel del sistema en vivo, lanzador de apps y el minijuego de laberinto Omaman con personajes pixelados originales",
+      "source": {
+        "name": "omaman",
+        "description": "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
+      }
+    },
+    "kotyarastih-droid/cat": {
+      "name": "gato",
+      "description": "Un gatito pixelado naranja visto desde arriba: orejas puntiagudas, lomo rayado, patas blancas. Pasea solo, caza los ratones que sueltas al tocar, ronronea si lo acaricias y duerme con unas z encima",
+      "source": {
+        "name": "cat",
+        "description": "A ginger pixel kitten from above: pointed ears, striped back, white paws. It strolls on its own, chases and eats mice your taps release, purrs when petted, and sleeps with z's overhead"
+      }
+    },
     "landonthegr8/cockpit": {
       "name": "cabina",
       "description": "Una cabina de Linux: carga de CPU y reloj en vivo de cada núcleo, memoria y swap, almacenamiento, tráfico de red y los procesos principales, con acceso a btop con un toque",
@@ -5042,6 +5122,14 @@
       "source": {
         "name": "RONIN",
         "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
+    "monomcz/shell-page": {
+      "name": "página de shell",
+      "description": "Una página entera que es solo un terminal",
+      "source": {
+        "name": "shell page",
+        "description": "A whole page that is just a terminal"
       }
     },
     "omm687/agent-workspace": {
@@ -5350,6 +5438,14 @@
     }
   },
   "panels": {
+    "bloknayrb/categorized-drawer": {
+      "name": "cajón por categorías",
+      "description": "El cajón de apps: de la A a la Z con tira de letras, por fecha de instalación o una carpeta por categoría. Con el widget app categories, los nombres de apps nuevas van a Anthropic mediante Claude Code",
+      "source": {
+        "name": "categorized drawer",
+        "description": "The app drawer, A to Z beside a letter strip, by install date, or a folder per category. With the app categories widget, new apps' names go to Anthropic through Claude Code"
+      }
+    },
     "dep/logical": {
       "name": "logical",
       "description": "Desliza hacia arriba para ver las apps más usadas, las recientes y luego todas por letra, con favoritas a mano sobre la barra",

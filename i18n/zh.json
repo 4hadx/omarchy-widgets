@@ -168,6 +168,14 @@
         "description": "Live Claude Code sessions and running subagents"
       }
     },
+    "alphariusem/two-zone-clock": {
+      "name": "双时区时钟",
+      "description": "一个磁贴显示两个时区、日期和星期，每个时钟下方都有各自的天气，来自手机位置或你选择的城市",
+      "source": {
+        "name": "two-zone clock",
+        "description": "Two time zones on one tile, the date and the weekday, and under each clock its own weather, from the phone's location or a city you pick"
+      }
+    },
     "amirinanto-r37/go-limit": {
       "name": "go limit",
       "description": "按模型显示 OpenCode Go 用量：对照该模型限额的 5 小时、每周和每月环形仪表，剩余额度，费用迷你图。根据本地 opencode 数据库估算。",
@@ -294,6 +302,22 @@
       "source": {
         "name": "omatv remote",
         "description": "A remote for an Android TV or Google TV box over the TV's own remote-control service: pair once, then drive it from the tile"
+      }
+    },
+    "bauliere/meimei": {
+      "name": "Meimei",
+      "description": "口袋里的小雪豹，会在手机本地记住你的来访和最爱的食物。抚摸它、陪它玩，在五处风景中收集 14 种造型。",
+      "source": {
+        "name": "Meimei",
+        "description": "A pocket snow leopard who remembers your visits and favorite meals locally. Pet, play and collect 14 looks across five landscapes."
+      }
+    },
+    "bauliere/surco": {
+      "name": "Surco",
+      "description": "每首 Spotify 歌曲都有自己的黑胶唱片。看唱臂抬起、新唱片滑入，唱机配色可随专辑封面或你的主题变化。",
+      "source": {
+        "name": "Surco",
+        "description": "Every Spotify track gets its own vinyl. Watch the arm lift and a new record slide in. Match the turntable to the album art or your theme."
       }
     },
     "bekkenes/network": {
@@ -984,6 +1008,14 @@
         "description": "Folder of Android apps: pages with their own titles and picks, theme-tinted icons, up to 6 columns, a labels toggle, custom border and corners, and optional duplicate/sync buttons."
       }
     },
+    "ghostonthe3rdfloor/ghostweather": {
+      "name": "ghostweather",
+      "description": "点阵风格天气：当前状况、未来四小时、雷达、24 小时预报和设置，带有细腻的天气动画。Open-Meteo、OpenWeatherMap、Google Weather、wttr.in。",
+      "source": {
+        "name": "ghostweather",
+        "description": "Dot-matrix weather: current conditions, a four-hour outlook, radar, 24 hours and settings, with subtle animated weather effects. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in."
+      }
+    },
     "ghostonthe3rdfloor/omarcharium-plus": {
       "name": "omarcharium plus",
       "description": "把 Omarcharium 的终端珊瑚礁搬上主屏幕：八种 ASCII 热带鱼、海带、珊瑚和气泡。点击沉浸观看",
@@ -1006,6 +1038,14 @@
       "source": {
         "name": "widget-drain-optimized",
         "description": "Battery drain per widget, optimized: shared command cost counted once, no-op recalculations skipped. Tap to inspect the model and benchmark commands"
+      }
+    },
+    "ghostonthe3rdfloor/wisp": {
+      "name": "wisp",
+      "description": "WISP：LCD 点阵风格的内存与交换空间监视器，支持 PSI、ZRAM、按进程统计和导出",
+      "source": {
+        "name": "wisp",
+        "description": "WISP: an LCD-matrix RAM and swap monitor with PSI, ZRAM, process attribution and export"
       }
     },
     "gitlorcan/fullscan": {
@@ -1696,6 +1736,14 @@
         "description": "Reel-to-reel deck with Hi-Fi and 12 FPS Pixel modes, circular scrubbing, dual VU meters, and optional VisBridge spectrum."
       }
     },
+    "lev333-loh/split-flap": {
+      "name": "翻牌显示板",
+      "description": "机械翻牌日程板：时间、日期、天气、日历事件和快捷任务。轻触查看预报和外观。未设置位置时，通过 IP 查找你所在的城市（geojs.io）",
+      "source": {
+        "name": "split-flap",
+        "description": "Mechanical split-flap day board: time, date, weather, calendar events and quick tasks. Tap for the forecast and finishes. With no location set, it finds your city by IP (geojs.io)"
+      }
+    },
     "linienfox/opencode-go-limit": {
       "name": "OpenCode Go Limit",
       "description": "OpenCode Go 账号用量：5 小时、每周和每月进度条，显示 Go 报告的百分比及各自的重置倒计时。点按查看每个模型的月度限额。",
@@ -1878,6 +1926,14 @@
       "source": {
         "name": "sysmon",
         "description": "Real-time system overview: CPU, memory, swap, disk, battery, network, VPN; VPN button for the Happ app"
+      }
+    },
+    "mazefakaster-creator/ads-income": {
+      "name": "广告收入",
+      "description": "Yandex 广告网络收入：今天与昨天、本月与预测，以及每日的收入、点击和展示次数",
+      "source": {
+        "name": "ads income",
+        "description": "Yandex Advertising Network income: today and yesterday, month and forecast, income, clicks and impressions by day"
       }
     },
     "meaniegit/otter": {
@@ -4724,6 +4780,14 @@
         "description": "Glass control center over ADB, root optional: a live feed of apps going online and settings they change, a terminal, firewall, log, settings."
       }
     },
+    "bauliere/syzygy": {
+      "name": "SYZYGY",
+      "description": "荧光带在弧面玻璃上流动。轻触即可调到新频道。",
+      "source": {
+        "name": "SYZYGY",
+        "description": "Moving ribbons of phosphor on curved glass. Tap to tune a new channel."
+      }
+    },
     "breakneck-git/phosphor-deck": {
       "name": "荧光终端",
       "description": "日历、Gmail、Claude Code 和 OpenCode 会话、手机仪表和终端，显示在带标签页的发光腕式电脑 CRT 屏幕上。",
@@ -4972,6 +5036,22 @@
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
       }
     },
+    "khurramrizvi/omaman": {
+      "name": "omaman",
+      "description": "复古赛博街机风桌面：像素时钟、实时系统面板、应用启动器，以及可玩的 Omaman 迷宫小游戏，角色均为原创像素画",
+      "source": {
+        "name": "omaman",
+        "description": "Retro cyber-arcade face with pixel clock, live system dashboard, app launcher, and playable Omaman maze mini-game with original pixel-art characters"
+      }
+    },
+    "kotyarastih-droid/cat": {
+      "name": "猫",
+      "description": "俯视视角的橘色像素小猫：尖耳朵、条纹背、白爪子。它会自己散步，追吃你轻触放出的老鼠，被抚摸时打呼噜，睡着时头顶飘着 z",
+      "source": {
+        "name": "cat",
+        "description": "A ginger pixel kitten from above: pointed ears, striped back, white paws. It strolls on its own, chases and eats mice your taps release, purrs when petted, and sleeps with z's overhead"
+      }
+    },
     "landonthegr8/cockpit": {
       "name": "cockpit",
       "description": "Linux 驾驶舱：CPU 负载和每个核心的实时频率、内存和交换、存储、网络吞吐量和占用最高的进程，点击可打开 btop",
@@ -5042,6 +5122,14 @@
       "source": {
         "name": "RONIN",
         "description": "Customizable clock, weather, wallpaper and app shortcuts with a configurable menu button."
+      }
+    },
+    "monomcz/shell-page": {
+      "name": "终端页面",
+      "description": "整整一页，就是一个终端",
+      "source": {
+        "name": "shell page",
+        "description": "A whole page that is just a terminal"
       }
     },
     "omm687/agent-workspace": {
@@ -5350,6 +5438,14 @@
     }
   },
   "panels": {
+    "bloknayrb/categorized-drawer": {
+      "name": "分类应用抽屉",
+      "description": "应用抽屉：按 A 到 Z 配字母条、按安装日期，或每个分类一个文件夹。配合 app categories 小组件时，新应用的名称会通过 Claude Code 发送给 Anthropic",
+      "source": {
+        "name": "categorized drawer",
+        "description": "The app drawer, A to Z beside a letter strip, by install date, or a folder per category. With the app categories widget, new apps' names go to Anthropic through Claude Code"
+      }
+    },
     "dep/logical": {
       "name": "logical",
       "description": "上滑查看最常用的应用、最近使用的应用，再按字母查看所有应用，收藏的应用就在栏上方",
