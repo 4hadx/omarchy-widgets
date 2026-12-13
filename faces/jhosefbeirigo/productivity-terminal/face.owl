@@ -1,7 +1,7 @@
 face "productivity terminal" {
   // Baseada na face "terminal", de SimonSchubert (licença MIT).
   // Notas e lembretes ficam em ~/.terminal-notes; no foco, os apps de "distracting" somem.
-  meta { owl: 19; description: "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 19; description: "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"; version: "1.0.1"; license: "MIT"; category: "productivity" }
 
   source modes = android.modes
   statusBar: false
@@ -93,10 +93,10 @@ face "productivity terminal" {
   let result = raw == null ? null : round(raw * 1000000) / 1000000
 
   let ink = mix(green, foreground, 0.55)
-  let soft = #D0D6C4
-  let matrixGreen = #00FF41
+  let soft = mix(foreground, background, 0.25)
+  let matrixGreen = green
 
-  background: alpha(#020402, 0.45)
+  background: alpha(background, 0.45)
   padding: 0
 
   component Prompt(cmd) {
@@ -150,10 +150,10 @@ face "productivity terminal" {
         if kind == "toggle" {
           circle(cx, cy, d / 2, fill: matrixGreen)
           if media.playing == true {
-            rect(cx - d * 0.15, cy - d * 0.18, d * 0.11, d * 0.36, fill: #020402)
-            rect(cx + d * 0.04, cy - d * 0.18, d * 0.11, d * 0.36, fill: #020402)
+            rect(cx - d * 0.15, cy - d * 0.18, d * 0.11, d * 0.36, fill: background)
+            rect(cx + d * 0.04, cy - d * 0.18, d * 0.11, d * 0.36, fill: background)
           } else {
-            path([[cx - d * 0.12, cy - d * 0.2], [cx + d * 0.21, cy], [cx - d * 0.12, cy + d * 0.2]], closed: true, fill: #020402)
+            path([[cx - d * 0.12, cy - d * 0.2], [cx + d * 0.21, cy], [cx - d * 0.12, cy + d * 0.2]], closed: true, fill: background)
           }
         } else {
           let dir = kind == "next" ? 1 : -1
@@ -187,7 +187,7 @@ face "productivity terminal" {
           fill: width
           gap: 3
           padding: [12, 9]
-          background: alpha(#030603, 0.45)
+          background: alpha(background, 0.8)
           frost: 24
           border: 1
           borderColor: alpha(green, 0.45)
@@ -324,7 +324,7 @@ face "productivity terminal" {
           fill: width
           gap: 3
           padding: [12, 9]
-          background: alpha(#030603, 0.45)
+          background: alpha(background, 0.8)
           frost: 24
           border: 1
           borderColor: alpha(green, 0.45)
@@ -373,7 +373,7 @@ face "productivity terminal" {
         align: center
         gap: 8
         padding: [10, 8]
-        background: alpha(#030603, 0.45)
+        background: alpha(background, 0.8)
         frost: 24
         border: 1
         borderColor: alpha(green, 0.45)
@@ -395,7 +395,7 @@ face "productivity terminal" {
           fill: width
           gap: 6
           padding: [12, 9]
-          background: alpha(#030603, 0.45)
+          background: alpha(background, 0.8)
           frost: 24
           border: 1
           borderColor: alpha(green, 0.45)
@@ -422,7 +422,7 @@ face "productivity terminal" {
         fill: width
         gap: 8
         padding: [10, 10]
-        background: alpha(#030603, 0.45)
+        background: alpha(background, 0.8)
         frost: 24
         border: 1
         borderColor: alpha(green, 0.45)
