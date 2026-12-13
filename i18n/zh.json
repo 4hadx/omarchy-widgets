@@ -3090,10 +3090,10 @@
     },
     "simonschubert/planes-overhead": {
       "name": "头顶飞机",
-      "description": "实时雷达显示你周围的飞机，数据来自 OpenSky Network，按 IP 或你输入的城市定位（经由 wttr.in）。轻点查看每个航班的高度、速度和距离",
+      "description": "实时雷达显示你周围的飞机，数据来自 OpenSky Network，按手机位置、你输入的城市或 IP 定位（经由 wttr.in）。轻点查看每个航班的高度、速度和距离",
       "source": {
         "name": "planes overhead",
-        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by IP or a city you type, via wttr.in. Tap it for every flight's altitude, speed and distance"
+        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by the phone, a city you type, or else by IP, via wttr.in. Tap it for every flight's altitude, speed and distance"
       }
     },
     "simonschubert/premier-league": {

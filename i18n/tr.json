@@ -3090,10 +3090,10 @@
     },
     "simonschubert/planes-overhead": {
       "name": "tepedeki uçaklar",
-      "description": "OpenSky Network'ten canlı radarda çevrendeki uçaklar; konum IP'den ya da yazdığın şehirden, wttr.in ile. Her uçuşun irtifası, hızı ve mesafesi için dokun",
+      "description": "OpenSky Network'ten canlı radarda çevrendeki uçaklar; konum telefondan, yazdığın şehirden ya da IP'den, wttr.in ile. Her uçuşun irtifası, hızı ve mesafesi için dokun",
       "source": {
         "name": "planes overhead",
-        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by IP or a city you type, via wttr.in. Tap it for every flight's altitude, speed and distance"
+        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by the phone, a city you type, or else by IP, via wttr.in. Tap it for every flight's altitude, speed and distance"
       }
     },
     "simonschubert/premier-league": {

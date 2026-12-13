@@ -3090,10 +3090,10 @@
     },
     "simonschubert/planes-overhead": {
       "name": "pesawat di atas",
-      "description": "Pesawat di sekitarmu di radar live, dari OpenSky Network, lokasi lewat IP atau kota yang kamu ketik, via wttr.in. Ketuk untuk ketinggian, kecepatan, dan jarak tiap penerbangan",
+      "description": "Pesawat di sekitarmu di radar live, dari OpenSky Network, lokasi dari ponsel, kota yang kamu ketik, atau IP, via wttr.in. Ketuk untuk ketinggian, kecepatan, dan jarak tiap penerbangan",
       "source": {
         "name": "planes overhead",
-        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by IP or a city you type, via wttr.in. Tap it for every flight's altitude, speed and distance"
+        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by the phone, a city you type, or else by IP, via wttr.in. Tap it for every flight's altitude, speed and distance"
       }
     },
     "simonschubert/premier-league": {

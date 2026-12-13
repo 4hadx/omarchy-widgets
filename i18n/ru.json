@@ -3090,10 +3090,10 @@
     },
     "simonschubert/planes-overhead": {
       "name": "самолёты над головой",
-      "description": "Самолёты вокруг вас на живом радаре от OpenSky Network; место по IP или введённому городу через wttr.in. Нажмите для высоты, скорости и расстояния каждого рейса",
+      "description": "Самолёты вокруг вас на живом радаре от OpenSky Network; место по телефону, введённому городу или IP через wttr.in. Нажмите для высоты, скорости и расстояния каждого рейса",
       "source": {
         "name": "planes overhead",
-        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by IP or a city you type, via wttr.in. Tap it for every flight's altitude, speed and distance"
+        "description": "Aircraft around you on a live radar, from the OpenSky Network, located by the phone, a city you type, or else by IP, via wttr.in. Tap it for every flight's altitude, speed and distance"
       }
     },
     "simonschubert/premier-league": {
