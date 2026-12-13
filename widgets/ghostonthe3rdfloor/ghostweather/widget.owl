@@ -13,7 +13,7 @@ widget "ghostweather" {
   meta {
     owl: 29
     description: "Dot-matrix weather: current conditions, a four-hour outlook, radar, 24 hours and settings, with subtle animated weather effects. Open-Meteo, OpenWeatherMap, Google Weather, wttr.in."
-    version: "1.5"
+    version: "1.5.1"
     license: "MIT"
     category: "world"
   }
@@ -494,6 +494,12 @@ widget "ghostweather" {
   // Clear and cloudy read differently at night; every other code looks the same either way.
   let matrixNight = { "113": "moon", "116": "partly-night", "119": "partly-night" }
   let glyphSize = clamp(iconFont * 1.55, 30, 52)
+  // The LCD font's letters are 0.6 of its size wide. The condition shrinks until its longest word fits beside
+  // the temperature, and a tile too narrow for "sunrise 08:21" shows the times with their icons alone.
+  let conditionRoom = tw - 57 - glyphSize - len("${temp}°") * tempFont * 0.6
+  let longestWord = max(1, max(split(condition ?? "", " ").map(w => len(w))))
+  let conditionFont = clamp(conditionRoom / (longestWord * 0.62), 7, smallFont + 3)
+  let sunWords = (tw - 42) / 2 >= smallFont * 8.8 + 6
 
   // A faint backdrop matching the weather: sun columns from the corner on a clear day,
   // stars at night, drifting clouds, falling rain, snow or hail, and haze in fog.
@@ -798,14 +804,14 @@ widget "ghostweather" {
         gap: 4
         align: center
         Text { text: ""; font: icon; fontSize: smallFont + 1; color: yellow; maxLines: 1 }
-        Text { text: "sunrise ${sunrise}"; font: lcd; fontSize: smallFont; fontWeight: 600; color: alpha(foreground, 0.9); maxLines: 1 }
+        Text { text: sunWords ? "sunrise ${sunrise}" : sunrise; font: lcd; fontSize: smallFont; fontWeight: 600; color: alpha(foreground, 0.9); maxLines: 1 }
       }
       Row {
         weight: 1
         gap: 4
         align: center
         Text { text: ""; font: icon; fontSize: smallFont + 1; color: orange; maxLines: 1 }
-        Text { text: "sunset ${sunset}"; font: lcd; fontSize: smallFont; fontWeight: 600; color: alpha(foreground, 0.9); maxLines: 1 }
+        Text { text: sunWords ? "sunset ${sunset}" : sunset; font: lcd; fontSize: smallFont; fontWeight: 600; color: alpha(foreground, 0.9); maxLines: 1 }
       }
     }
   }
@@ -868,7 +874,7 @@ widget "ghostweather" {
           align: center
           gap: 8
           Text { text: "${temp}°"; font: lcd; fontSize: tempFont; fontWeight: 800; letterSpacing: -1; color: foreground; maxLines: 1 }
-          Text { text: condition; font: lcd; fontSize: smallFont + 3; fontWeight: 600; color: accent; weight: 1; align: end; maxLines: 2 }
+          Text { text: condition; font: lcd; fontSize: conditionFont; fontWeight: 600; color: accent; weight: 1; align: end; maxLines: 2 }
           WeatherGlyph { code: code; night: night; size: glyphSize }
         }
         Row {
