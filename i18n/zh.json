@@ -640,6 +640,14 @@
         "description": "A pixel owl virtual pet: feed, play, clean, bathe and cure it. Earn coins, xp and badges; buy treats, outfits, homes, toys and decor, and hatch animal friends to keep it company"
       }
     },
+    "doodlewhale/auto-theme-switcher": {
+      "name": "自动主题切换",
+      "description": "在当地日出和日落时切换 Omarchy 主题，离线计算",
+      "source": {
+        "name": "auto theme switcher",
+        "description": "Switches the Omarchy theme at local sunrise and sunset, computed offline"
+      }
+    },
     "edevsiv/artico-agentes": {
       "name": "北极 · 代理",
       "description": "像素风北极生态：每个活跃的 Codex 或 OpenCode 会话对应一只狐狸，常驻的野生动物，以及按 UTC 变化的天气和光照",
@@ -5066,6 +5074,14 @@
       "source": {
         "name": "news",
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
+      }
+    },
+    "jhosefbeirigo/productivity-terminal": {
+      "name": "效率终端",
+      "description": "葡萄牙语效率终端：拇指可及的应用、日程、带提醒的笔记、语音输入、专注模式、媒体控制和快速搜索",
+      "source": {
+        "name": "productivity terminal",
+        "description": "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"
       }
     },
     "khurramrizvi/moon": {

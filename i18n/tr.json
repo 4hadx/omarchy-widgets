@@ -640,6 +640,14 @@
         "description": "A pixel owl virtual pet: feed, play, clean, bathe and cure it. Earn coins, xp and badges; buy treats, outfits, homes, toys and decor, and hatch animal friends to keep it company"
       }
     },
+    "doodlewhale/auto-theme-switcher": {
+      "name": "otomatik tema değiştirici",
+      "description": "Omarchy temasını yerel gün doğumu ve gün batımında değiştirir, çevrimdışı hesaplanır",
+      "source": {
+        "name": "auto theme switcher",
+        "description": "Switches the Omarchy theme at local sunrise and sunset, computed offline"
+      }
+    },
     "edevsiv/artico-agentes": {
       "name": "arktik · ajanlar",
       "description": "Piksel sanatı bir arktik ekosistem: her etkin Codex veya OpenCode oturumu için bir tilki, kalıcı yaban hayatı ve UTC'ye göre hava ve ışık",
@@ -5066,6 +5074,14 @@
       "source": {
         "name": "news",
         "description": "A news face: your RSS and Atom feeds merged into one scrollable feed, filterable by source. Tap a story to open it; tap Feeds to edit ~/.config/omarchy-proot/feeds"
+      }
+    },
+    "jhosefbeirigo/productivity-terminal": {
+      "name": "üretkenlik terminali",
+      "description": "Portekizce bir üretkenlik terminali: başparmak mesafesinde uygulamalar, ajanda, hatırlatıcılı notlar, sesli giriş, odak modu, medya kontrolleri ve hızlı arama",
+      "source": {
+        "name": "productivity terminal",
+        "description": "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"
       }
     },
     "khurramrizvi/moon": {
