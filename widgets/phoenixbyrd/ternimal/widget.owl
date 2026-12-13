@@ -11,7 +11,7 @@ widget "ternimal" {
   // that script) and findutils (find in its cleanup).
   requires { pacman: ["curl", "findutils", "rust", "tar", "util-linux"] }
 
-  meta { owl: 10; description: "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors, save it by name and load it back"; version: "1.14"; license: "MIT"; category: "fun" }
+  meta { owl: 10; description: "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors, save it by name and load it back"; version: "1.14.1"; license: "MIT"; category: "fun" }
 
   source now = clock every 1s
   state ternimalReady = false
@@ -22,7 +22,10 @@ widget "ternimal" {
   // Save writes the running command to ~/.cache/ternimal-saves/<name>.cmd
   // (named in settings; a blank name gets a time stamp); savesRaw lists
   // the saved commands newest first for the Load list in settings.
-  source savesRaw = cmd("mkdir -p ~/.cache/ternimal-saves; find ~/.cache/ternimal-saves -maxdepth 1 -type f -regextype posix-extended -regex '.*/[A-Za-z0-9][A-Za-z0-9._-]*\\.cmd' -printf '%T@ %f\\n' | sort -k1,1nr") every 10s
+  // Read when settings open and after a save or delete, not on a timer.
+  state savesRead = 0
+  state savesAt = 0
+  source savesRaw = cmd(savesRead == 0 ? null : "mkdir -p ~/.cache/ternimal-saves; find ~/.cache/ternimal-saves -maxdepth 1 -type f -regextype posix-extended -regex '.*/[A-Za-z0-9][A-Za-z0-9._-]*\\.cmd' -printf '%T@ %f\\n' | sort -k1,1nr; : ${int(savesRead)}") every 1h
 
   // the install button was tapped and the build is not done yet
   state building = false
@@ -84,7 +87,7 @@ widget "ternimal" {
   state loadedSave = ""
   // Concrete seed for runs whose setting says "Default" (seed 0): chosen
   // fresh whenever a run starts, so a saved run's seed is always known
-  // and its creature can be run again on Load (see saveCmd/loadScript).
+  // and its creature can be run again on Load (see loadScript).
   state runSeed = 1 + random(999999)
   // Snapshot of the exact script the live Terminal is running, taken
   // whenever a run (re)starts (play, Done, shuffle, reset — see the
@@ -99,7 +102,7 @@ widget "ternimal" {
   // A run has been snapshotted (so there is a running command to save).
   let currentReady = activeScript != ""
   // Name typed for the next save (in settings); a blank name gets a
-  // time stamp instead (see saveCmd).
+  // time stamp instead (see the save button).
   state saveName = "" persist
   let loadedExists = any(saves, s => s.name == loadedSave)
   let saverOn = modes.saver == true
@@ -178,19 +181,24 @@ widget "ternimal" {
   // settings. activeScript snapshots this whenever a run (re)starts, so
   // Save holds the command that was running even if settings change later.
   let liveScript = settingsApplied ? (appliedAutoSize ? autoScript : manualScript) : defaultScript
-  // Saves the running creature's command under saveName, sanitized to a
+  // The save button in settings stores the running creature's command under saveName, sanitized to a
   // plain file name (letters, digits and ._- kept, everything else
   // becomes _, leading/trailing ._- dropped, at most 40 chars); a blank
   // name gets a time stamp. Writes <name>.cmd: the exact script the
   // Terminal is running, from activeScript — the snapshot taken when
   // this run started, whether it came from shuffle or the sliders.
   // Loading it simply runs that command again, giving that specific
-  // creature (same seed and settings) from the start.
-  let saveCmd = "mkdir -p \"$HOME/.cache/ternimal-saves\"; n=$(printf '%s' ${sh(saveName)} | tr -c 'A-Za-z0-9._-' '_' | sed 's/^[._-]*//;s/[._-]*$//;s/__*/_/g' | cut -c1-40); if [ -z \"$n\" ]; then n=\"frame-$(date +%Y%m%d-%H%M%S)\"; fi; printf '%s' ${sh(activeScript != "" ? activeScript : liveScript)} > \"$HOME/.cache/ternimal-saves/$n.cmd\""
+  // creature (same seed and settings) from the start. The command sits in
+  // run(...) itself: the store's check can't follow it through a let.
   // Load: run the saved command (<name>.cmd) again — that specific
   // creature, same seed and settings, from the start. A save from an
   // older version that only has a frame (.ansi, no .cmd) just shows it.
   let loadScript = "if [ -f \"$HOME/.cache/ternimal-saves/${loadedSave}.cmd\" ]; then eval \"$(cat \"$HOME/.cache/ternimal-saves/${loadedSave}.cmd\")\"; elif [ -f \"$HOME/.cache/ternimal-saves/${loadedSave}.ansi\" ]; then cat \"$HOME/.cache/ternimal-saves/${loadedSave}.ansi\"; sleep infinity; else sleep infinity; fi"
+
+  at savesAt {
+    savesRead = savesRead + 1
+    savesAt = 0
+  }
 
   at restartAt {
     terminalStopped = false
@@ -427,6 +435,7 @@ widget "ternimal" {
               draftAutoSize = true
               draftTrueColor = true
             }
+            savesRead = savesRead + 1
             screen()
           }
           Canvas {
@@ -499,7 +508,10 @@ widget "ternimal" {
         text: currentReady && !showingSaved ? "save running creature" : "play ternimal first"
         color: currentReady && !showingSaved ? accent : muted
         onTap: {
-          if currentReady && !showingSaved { run(saveCmd) }
+          if currentReady && !showingSaved {
+            run("mkdir -p \"$HOME/.cache/ternimal-saves\"; n=$(printf '%s' ${sh(saveName)} | tr -c 'A-Za-z0-9._-' '_' | sed 's/^[._-]*//;s/[._-]*$//;s/__*/_/g' | cut -c1-40); if [ -z \"$n\" ]; then n=\"frame-$(date +%Y%m%d-%H%M%S)\"; fi; printf '%s' ${sh(activeScript != "" ? activeScript : liveScript)} > \"$HOME/.cache/ternimal-saves/$n.cmd\"")
+            savesAt = (now ?? 0) + 2
+          }
         }
       }
       Text { text: "Letters, digits and ._- are kept in the name; anything else becomes _. Saving stores the exact command running that creature; loading runs that command again."; style: small; color: muted }
@@ -535,6 +547,7 @@ widget "ternimal" {
               color: muted
               onTap: {
                 if s.name == loadedSave { showingSaved = false }
+                savesAt = (now ?? 0) + 2
                 run("n=$(printf '%s' ${sh(s.name)} | tr -c 'A-Za-z0-9._-' '_' | sed 's/^[._-]*//;s/[._-]*$//;s/__*/_/g' | cut -c1-40); rm -f -- \"$HOME/.cache/ternimal-saves/$n.ansi\" \"$HOME/.cache/ternimal-saves/$n.meta\" \"$HOME/.cache/ternimal-saves/$n.cmd\"")
               }
             }
