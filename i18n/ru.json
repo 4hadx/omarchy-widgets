@@ -192,6 +192,22 @@
         "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
+    "apoapsis-tor/desk-bot": {
+      "name": "настольный робот",
+      "description": "Минималистичный робот-каомодзи со шкалой батареи, полной при 80%, и умными настроениями",
+      "source": {
+        "name": "desk bot",
+        "description": "Minimalist kaomoji desk-robot with 80%-capped battery bar and smart mood states"
+      }
+    },
+    "apoapsis-tor/solar-system": {
+      "name": "солнечная система",
+      "description": "Милая, плавно вращающаяся солнечная система, которая начинает с настоящих положений планет на сегодня",
+      "source": {
+        "name": "solar system",
+        "description": "A cute, gently spinning solar system starting from today's real planetary positions"
+      }
+    },
     "arbadacarbayk/nostr-apps": {
       "name": "приложения nostr",
       "description": "Новейшие приложения, опубликованные в Nostr. Ищите по списку и нажмите, чтобы открыть. Число звёзд показывается, только если оно настоящее.",
@@ -930,10 +946,10 @@
     },
     "gama87/owl-pet": {
       "name": "питомец-сова",
-      "description": "Пиксельная сова, которую растят касаниями: корми, играй, убирай, давай лекарство, выключай свет на ночь. Какой совой она вырастет, зависит от ухода",
+      "description": "Пиксельная сова, которую растят касаниями: корми, играй, убирай, давай лекарство. Какой она вырастет, зависит от ухода; без расширенного ухода питомец проще",
       "source": {
         "name": "owl pet",
-        "description": "A pixel owl to raise by tapping it: feed it, play, clean up, give medicine, turn off the light at night. It grows up into a different owl depending on your care"
+        "description": "A pixel owl to raise by tapping it: feed it, play, clean up, give medicine. It grows up by how you care for it; switch advanced care off for a simpler pet"
       }
     },
     "gamecrysis/net-ifaces": {
@@ -2032,6 +2048,14 @@
         "description": "Feeds, Hacker News, Lobsters, Reddit and any other feed in one list, with a tab per source. Tap the square for a full-screen view"
       }
     },
+    "mitm-zxc/pixel-8-ball": {
+      "name": "пиксельный шар-восьмёрка",
+      "description": "Нарисованный вручную пиксельный шар с восьмёркой: задайте вопрос, коснитесь, и проступит ответ",
+      "source": {
+        "name": "pixel 8-ball",
+        "description": "A hand-drawn pixel-art 8-ball: ask it a question, tap it and it fades in an answer"
+      }
+    },
     "mohsintl/capture": {
       "name": "заметка",
       "description": "Надиктуйте или наберите мысль, поправьте слова в плитке и сохраните в ~/inbox.md — список дел, который читает и терминал. Нажмите запись для правки, кружок — отметить, × — удалить.",
@@ -2386,10 +2410,10 @@
     },
     "phoenixbyrd/ternimal": {
       "name": "ternimal",
-      "description": "Живое существо из цветного света плавает в терминале, его рисует ternimal: нажмите, чтобы запустить, и перемешивайте форму и цвета",
+      "description": "Живое существо из цветного света плавает в терминале, его рисует ternimal: нажмите, чтобы запустить, перемешивайте форму и цвета, сохраняйте под именем и загружайте снова",
       "source": {
         "name": "ternimal",
-        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors, save it by name and load it back"
       }
     },
     "placq/life": {
@@ -3400,6 +3424,14 @@
         "description": "Standalone world radio studio with 40,000+ stations by country & genre, FM tuner dial, live ICY tracks, custom presets, and fade-in Radio Alarm"
       }
     },
+    "theaaryanom/cve-sentinel": {
+      "name": "cve sentinel",
+      "description": "Ежедневный обзор CVE в стиле неонового стекла: анимированный радар атак, оценки CVSS, затронутые продукты и подробности на пол-экрана",
+      "source": {
+        "name": "cve sentinel",
+        "description": "Daily CVE threat tracker with neon glassmorphism, live cyber-attack radar animation, CVSS scoring, affected products and a half-screen detail sheet."
+      }
+    },
     "thedavidcoen/cursor-plan": {
       "name": "тариф cursor",
       "description": "Название тарифа Cursor и процент включённого и API-использования из локальной сессии Cursor",
@@ -4164,10 +4196,10 @@
     },
     "jeboaa/kitap-kurdu": {
       "name": "kitap-kurdu",
-      "description": "Открывает Kitap Kurdu, лёгкую читалку PDF и EPUB в стиле e-ink для Linux (GTK4) с интерфейсом на турецком, и устанавливает её с GitHub по нажатию",
+      "description": "Открывает Kitap Kurdu, лёгкую читалку PDF и EPUB в стиле e-ink для Linux (GTK4) на английском и турецком, и устанавливает её с GitHub по нажатию",
       "source": {
         "name": "kitap-kurdu",
-        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) in English and Turkish, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {

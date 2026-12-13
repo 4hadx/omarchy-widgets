@@ -192,6 +192,22 @@
         "description": "A dot-matrix clock: round dot-matrix numerals in the theme's colours, on a dot grid, with the date and next alarm. Tap the time to set an alarm, the date to open the calendar."
       }
     },
+    "apoapsis-tor/desk-bot": {
+      "name": "robot meja",
+      "description": "Robot meja kaomoji minimalis dengan bilah baterai yang penuh di 80% dan suasana hati yang cerdas",
+      "source": {
+        "name": "desk bot",
+        "description": "Minimalist kaomoji desk-robot with 80%-capped battery bar and smart mood states"
+      }
+    },
+    "apoapsis-tor/solar-system": {
+      "name": "tata surya",
+      "description": "Tata surya imut yang berputar pelan, dimulai dari posisi planet yang sebenarnya hari ini",
+      "source": {
+        "name": "solar system",
+        "description": "A cute, gently spinning solar system starting from today's real planetary positions"
+      }
+    },
     "arbadacarbayk/nostr-apps": {
       "name": "aplikasi nostr",
       "description": "Aplikasi terbaru yang dipublikasikan ke Nostr. Cari di daftar dan ketuk salah satunya untuk membuka. Jumlah bintang hanya muncul jika memang ada.",
@@ -930,10 +946,10 @@
     },
     "gama87/owl-pet": {
       "name": "burung hantu peliharaan",
-      "description": "Burung hantu piksel yang dirawat dengan ketukan: beri makan, ajak main, bersihkan, beri obat, matikan lampu di malam hari. Ia tumbuh jadi burung hantu berbeda sesuai perawatanmu",
+      "description": "Burung hantu piksel yang dirawat dengan ketukan: beri makan, ajak main, bersihkan, beri obat. Ia tumbuh sesuai perawatanmu; matikan perawatan lanjutan agar lebih sederhana",
       "source": {
         "name": "owl pet",
-        "description": "A pixel owl to raise by tapping it: feed it, play, clean up, give medicine, turn off the light at night. It grows up into a different owl depending on your care"
+        "description": "A pixel owl to raise by tapping it: feed it, play, clean up, give medicine. It grows up by how you care for it; switch advanced care off for a simpler pet"
       }
     },
     "gamecrysis/net-ifaces": {
@@ -2032,6 +2048,14 @@
         "description": "Feeds, Hacker News, Lobsters, Reddit and any other feed in one list, with a tab per source. Tap the square for a full-screen view"
       }
     },
+    "mitm-zxc/pixel-8-ball": {
+      "name": "bola 8 piksel",
+      "description": "Bola 8 seni piksel gambar tangan: ajukan pertanyaan, ketuk, dan jawabannya muncul perlahan",
+      "source": {
+        "name": "pixel 8-ball",
+        "description": "A hand-drawn pixel-art 8-ball: ask it a question, tap it and it fades in an answer"
+      }
+    },
     "mohsintl/capture": {
       "name": "tangkap",
       "description": "Dikte atau ketik sebuah pikiran, perbaiki kata-katanya di ubin, simpan ke ~/inbox.md: daftar tugas yang juga bisa dibaca terminalmu. Ketuk entri untuk edit, lingkarannya untuk centang, × untuk hapus.",
@@ -2386,10 +2410,10 @@
     },
     "phoenixbyrd/ternimal": {
       "name": "ternimal",
-      "description": "Makhluk hidup dari cahaya warna-warni yang berenang di terminal, digambar oleh ternimal: ketuk untuk memutar, acak bentuk dan warnanya",
+      "description": "Makhluk hidup dari cahaya warna-warni yang berenang di terminal, digambar oleh ternimal: ketuk untuk memutar, acak bentuk dan warnanya, simpan dengan nama dan muat lagi",
       "source": {
         "name": "ternimal",
-        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors"
+        "description": "A living creature of colored light swimming in a terminal, drawn by ternimal: tap to play, shuffle its shape and colors, save it by name and load it back"
       }
     },
     "placq/life": {
@@ -3400,6 +3424,14 @@
         "description": "Standalone world radio studio with 40,000+ stations by country & genre, FM tuner dial, live ICY tracks, custom presets, and fade-in Radio Alarm"
       }
     },
+    "theaaryanom/cve-sentinel": {
+      "name": "cve sentinel",
+      "description": "Pelacak ancaman CVE harian bergaya kaca neon, dengan animasi radar serangan, skor CVSS, produk yang terdampak, dan lembar detail setengah layar",
+      "source": {
+        "name": "cve sentinel",
+        "description": "Daily CVE threat tracker with neon glassmorphism, live cyber-attack radar animation, CVSS scoring, affected products and a half-screen detail sheet."
+      }
+    },
     "thedavidcoen/cursor-plan": {
       "name": "cursor plan",
       "description": "Nama paket Cursor dengan persentase pemakaian included dan API dari sesi Cursor lokal",
@@ -4164,10 +4196,10 @@
     },
     "jeboaa/kitap-kurdu": {
       "name": "kitap-kurdu",
-      "description": "Membuka Kitap Kurdu, pembaca PDF dan EPUB ringan bergaya e-ink untuk Linux (GTK4) dengan antarmuka bahasa Turki, dan memasangnya dari GitHub dengan satu ketukan",
+      "description": "Membuka Kitap Kurdu, pembaca PDF dan EPUB ringan bergaya e-ink untuk Linux (GTK4) dalam bahasa Inggris dan Turki, dan memasangnya dari GitHub dengan satu ketukan",
       "source": {
         "name": "kitap-kurdu",
-        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) with a Turkish interface, and installs it from GitHub on a tap"
+        "description": "Opens Kitap Kurdu, a light e-ink style PDF and EPUB reader for Linux (GTK4) in English and Turkish, and installs it from GitHub on a tap"
       }
     },
     "jeboaa/widget-control-center": {
