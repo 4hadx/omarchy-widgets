@@ -5,8 +5,8 @@ widget "split-flap" {
 
   meta {
     owl: 24
-    description: "Mechanical Solari split-flap day board: cascading flip tiles for time, date, live weather, calendar events, and quick tasks. Tap for the 24-hour & 7-day forecast, schedule, and board themes."
-    version: "1.0.0"
+    description: "Mechanical split-flap day board: time, date, weather, calendar events and quick tasks. Tap for the forecast and finishes. With no location set, it finds your city by IP (geojs.io)"
+    version: "1.0.1"
     license: "MIT"
     category: "time"
   }
@@ -19,7 +19,7 @@ widget "split-flap" {
 
   strings {
     en {
-      title: "Solari Day Board"
+      title: "Split-flap day board"
       board: "SPLIT-FLAP"
       here: "NEARBY"
       dayMode: "DAY"
@@ -72,9 +72,9 @@ widget "split-flap" {
       waitingLocation: "Waiting for location"
       finishTitle: "Board finish"
       themeName: "Theme"
-      solariName: "Solari Classic"
-      braunName: "Braun Light"
-      pixelName: "Pixel"
+      solariName: "Classic"
+      braunName: "Light"
+      pixelName: "Blocky"
       amberName: "Amber"
       walnutName: "Walnut & Brass"
       phosphorName: "Radar Green"
@@ -110,7 +110,7 @@ widget "split-flap" {
       }, str(code), "Weather unavailable")
     }
     ru {
-      title: "Табло Solari"
+      title: "Перекидное табло"
       board: "ТАБЛО"
       here: "РЯДОМ"
       dayMode: "ДЕНЬ"
@@ -163,9 +163,9 @@ widget "split-flap" {
       waitingLocation: "Ожидание геопозиции"
       finishTitle: "Отделка табло"
       themeName: "Тема"
-      solariName: "Solari Классика"
-      braunName: "Braun Светлая"
-      pixelName: "Пиксель"
+      solariName: "Классика"
+      braunName: "Светлая"
+      pixelName: "Угловатая"
       amberName: "Янтарь"
       walnutName: "Орех и латунь"
       phosphorName: "Зелёный радар"
