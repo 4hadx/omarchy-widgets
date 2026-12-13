@@ -1,4 +1,4 @@
-# Yandex Ads income
+# ads income
 
 A tile and a screen for the income statistics of the Yandex Advertising Network (RSYA) from
 `partner.yandex.ru`: money made today and the change against yesterday, the running month against the
@@ -23,6 +23,10 @@ That is the whole setup: the widget reads the account the token belongs to. It u
 `http` sources, so it installs no packages and runs no programs.
 
 ## Release notes
+
+### v1.2 — 2026-12-13
+
+- Called "ads income", a neutral name instead of the company's.
 
 ### v1.1 — 2026-12-13
 

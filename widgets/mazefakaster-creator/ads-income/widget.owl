@@ -9,22 +9,22 @@
 //
 // Yandex counts days in Moscow time, so "today", "month" and the requests here are
 // Moscow's too; otherwise the numbers drift by a day overnight.
-widget "Yandex Ads income" {
+widget "ads income" {
   size: 6x6
   minSize: 4x5
   meta {
     owl: 16
     author: "mazefakaster-creator"
     description: "Yandex Advertising Network income: today and yesterday, month and forecast, income, clicks and impressions by day"
-    version: "1.1"
+    version: "1.2"
     license: "MIT"
     category: "finance"
   }
 
   strings {
     en {
-      title: "Yandex Ads · revenue"
-      brand: "Yandex Ads"
+      title: "Ad income"
+      brand: "Ad income"
       tokenHint: "Token: partner.yandex.ru → the API icon → «Get an OAuth token for the statistics API»"
       tokenPlaceholder: "paste the OAuth token"
       today: d => "today · ${d}"
@@ -51,7 +51,7 @@ widget "Yandex Ads income" {
       whole: "all"
       vsMonth: (m, n) => "vs ${m}, ${n}"
       ofMonthAll: m => "all of ${m}"
-      screenTitle: p => "Yandex Ads · ${p}"
+      screenTitle: p => "Ad income · ${p}"
       day: "day"
       monthRow: "month"
       ctr: "CTR"
@@ -64,8 +64,8 @@ widget "Yandex Ads income" {
       error: c => "error ${c}"
     }
     ru {
-      title: "РСЯ · доход"
-      brand: "РСЯ"
+      title: "Доход с рекламы"
+      brand: "Доход с рекламы"
       tokenHint: "Токен: partner.yandex.ru → значок API → «Получить OAuth-токен для API статистики»"
       tokenPlaceholder: "вставь OAuth-токен"
       today: d => "сегодня · ${d}"
@@ -92,7 +92,7 @@ widget "Yandex Ads income" {
       whole: "весь"
       vsMonth: (m, n) => "к ${m}, ${n}"
       ofMonthAll: m => "от ${m}, весь"
-      screenTitle: p => "РСЯ · ${p}"
+      screenTitle: p => "Доход с рекламы · ${p}"
       day: "день"
       monthRow: "месяц"
       ctr: "CTR"
