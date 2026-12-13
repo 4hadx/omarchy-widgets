@@ -21,7 +21,7 @@ widget "Meimei" {
   // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   // SOFTWARE.
-  meta { owl: 23; description: "A pocket snow leopard who remembers your visits and favorite meals locally. Pet, play and collect 14 looks across five landscapes. github.com/Bauliere/Meimei-widget"; version: "0.4.0"; category: "pets"; license: "MIT" }
+  meta { owl: 23; description: "A pocket snow leopard who remembers your visits and favorite meals locally. Pet, play and collect 14 looks across five landscapes."; version: "0.4.1"; category: "pets"; license: "MIT" }
   size: 4x3
   minSize: 3x2
   padding: 0
