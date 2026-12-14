@@ -4,7 +4,7 @@ face "fastlane" {
   meta {
     owl: 29
     description: "Fastlane timeline face: sculpted editorial clock, continuous future-to-past vertical spine, and a thumb-reachable recent apps dock"
-    version: "2.0"
+    version: "2.1"
     license: "MIT"
     category: "productivity"
   }
@@ -603,7 +603,7 @@ face "fastlane" {
               if item.kind == "notif" {
                 notification("open", item.key)
               } else if item.kind == "call" {
-                calls("call", item.raw)
+                calls("contact", item.raw)
               } else if item.kind == "note" {
                 haptic("light")
                 notes = (notes ?? []).map(q => q.id == item.noteId ? merge(q, { done: !q.done }) : q)
@@ -615,7 +615,7 @@ face "fastlane" {
                 notification("dismiss", item.key)
               } else if item.kind == "call" {
                 haptic()
-                calls("contact", item.raw)
+                calls("call", item.raw)
               } else if item.kind == "note" {
                 haptic()
                 notes = (notes ?? []).filter(q => q.id != item.noteId)
