@@ -1,8 +1,8 @@
-widget "cliamp controls" {
+widget "terminal player" {
   size: 6x3
   minSize: 4x3
-  meta { description: "CLIamp-style terminal controls for music playing in any phone app"; version: "1.4"; license: "MIT"; category: "fun"; owl: 23 }
-  fps: modes.saver ? 12 : 24
+  meta { description: "Terminal-style controls for the music playing in any phone app, in the spirit of CLIamp"; version: "1.5"; license: "MIT"; category: "fun"; owl: 23 }
+  fps: m.playing != true ? 1 : modes.saver ? 12 : 24
   source modes = android.modes
   source m = android.media
 
@@ -46,7 +46,7 @@ widget "cliamp controls" {
     Row {
       align: center
       gap: 8
-      Text { text: "CLIAMP"; font: mono; fontSize: 12; bold: true; color: accent }
+      Text { text: "PLAYER"; font: mono; fontSize: 12; bold: true; color: accent }
       Text { text: "[ ANDROID MEDIA ]"; font: mono; fontSize: 9; color: muted; weight: 1; maxLines: 1 }
       Text { text: allowed ? (m.playing == true ? "● LIVE" : "○ IDLE") : "! ACCESS"; font: mono; fontSize: 9; color: allowed ? (m.playing == true ? green : muted) : red; maxLines: 1 }
     }
