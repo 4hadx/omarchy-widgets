@@ -1,5 +1,5 @@
-app "JezzBall" {
-  meta { owl: 21; description: "JezzBall with the original rules: trap the bouncing atoms, capture over 75% of the chamber before the clock runs out"; version: "1.1"; license: "MIT"; category: "games" }
+app "atom trap" {
+  meta { owl: 21; description: "Trap the bouncing atoms: build walls, capture over 75% of the chamber and beat the clock. With the rules of the Windows 95 classic"; version: "1.2"; license: "MIT"; category: "games" }
   // The Windows 95 game, played the original way, in this launcher's own look (no sound effects):
   // atoms bounce at 45 degrees; a wall grows both ways from where you tap, red one way and blue the
   // other, and more than one wall can be growing at once. An atom touching a growing half destroys
@@ -17,7 +17,7 @@ app "JezzBall" {
   title: ""
   statusBar: false
   edge: true
-  fps: mode == "play" && !paused ? 60 : 30
+  fps: mode == "play" && !paused ? 60 : mode == "clear" ? 30 : 5
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#0a0a0a"/>
     <rect x="26" y="26" width="204" height="204" fill="#8a8a8a" stroke="#2b2b2b" stroke-width="6"/>
