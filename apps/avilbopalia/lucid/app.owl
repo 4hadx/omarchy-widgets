@@ -1,0 +1,1147 @@
+app "lucid" {
+  // Lucid — an offline photo studio. 4x upscaling, background removal, portrait
+  // enhance and old-photo restore, done by this phone's own CPU in the Linux
+  // system: nothing is uploaded, there is no account, no ads and no limit.
+  // The view is the studio; the work is lucid.py, which the app starts.
+  meta {
+    description: "Offline photo studio: 4x AI upscaling, background removal and blur, portrait enhance and old-photo restore. No account, no ads, no upload, no limit."
+    version: "1.5"
+    license: "MIT"
+    category: "media"
+    owl: 22
+  }
+  title: ""
+  back: view == "settings"
+  onBack: view = "studio"
+  icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <defs>
+      <clipPath id="card">
+        <rect x="38" y="54" width="152" height="152" rx="34"/>
+      </clipPath>
+    </defs>
+    <rect width="256" height="256" rx="56" fill="#161B2E"/>
+    <rect x="44" y="62" width="152" height="152" rx="34" fill="#0D101D"/>
+    <g clip-path="url(#card)">
+      <rect x="38" y="54" width="152" height="152" fill="#2A3963"/>
+      <circle cx="88" cy="102" r="18" fill="#7DCFFF"/>
+      <path d="M32 206 L94 128 L138 174 L196 116 L196 212 L32 212 Z" fill="#4E73CA"/>
+      <path d="M32 206 L112 146 L154 182 L196 150 L196 212 L32 212 Z" fill="currentColor"/>
+    </g>
+    <circle cx="186" cy="70" r="40" fill="#161B2E"/>
+    <circle cx="186" cy="70" r="30" fill="#2A3963"/>
+    <path d="M186 28 C189 55 201 67 228 70 C201 73 189 85 186 112 C183 85 171 73 144 70 C171 67 183 55 186 28 Z" fill="#F2F7FF"/>
+    <path d="M186 44 C188 60 196 68 212 70 C196 72 188 80 186 96 C184 80 176 72 160 70 C176 68 184 60 186 44 Z" fill="#7DCFFF"/>
+  </svg>"""
+  requires { pacman: ["python", "curl"] }
+
+  // Every text a person reads, in English; other languages can be added as
+  // sets beside en { } (docs/declarations.md, Text in more languages).
+  strings {
+    en {
+      // the studio
+      settings: "Settings"
+      back: "Back"
+      before: "before"
+      after: "after"
+      delete: "Delete"
+      confirmDelete: "Confirm delete"
+      pickPhoto: "Pick a photo"
+      settingUp: "Setting up"
+      working: "working"
+      cancel: "Cancel"
+      etaMinutes: n => "about ${n} min left · you can leave this screen"
+      etaMinute: "about a minute left"
+      choosing: "Choose a photo in the picker…"
+      errorTitle: "Error"
+      somethingWrong: "something went wrong"
+      dismissError: "Dismiss error"
+      needsModel: "Requires AI model download"
+      warning: "Warning"
+      jpgNoAlpha: "JPG lacks alpha — saves as PNG"
+      tooLarge: (mp, model, cap) => "This photo is ${mp} MP; the ${model} upscaler takes ${cap} MP here. Use Fast 4×, or a faster upscaler in settings."
+      photoTooLarge: "Photo too large"
+      downloadModels: "Download models"
+      run: label => "Run ${label}"
+      choosePhoto: "Choose photo"
+      downloading: "Downloading…"
+      picking: "Picking…"
+      workingNow: "Working…"
+      tooLargeFor: label => "Photo too large for ${label}"
+      share: "Share"
+      newPhoto: "New photo"
+      hint: "AI 4× rebuilds detail · Cutout lifts the subject · Blur softens what's behind it"
+      modelsNote: mb => "${mb} MB of AI models, once. Fast 2×/4×, Enhance and Restore work without them; settings picks the models."
+      thisSession: "this session"
+      latest: "Latest"
+
+      // settings
+      output: "Output"
+      formatTitle: "Format"
+      note: "Note"
+      jpgNote: "JPG has no transparency — Cutout saves as PNG."
+      quality: "Quality"
+      fileName: "Name"
+      suffixPlaceholder: "optional suffix"
+      suffixEmpty: f => "Empty suffix saves as photo.${f} (not photo-lucid.${f})"
+      suffixSet: (suffix, f) => "Saves as photo${suffix}.${f}"
+      metadata: "Metadata"
+      keepMetadata: "Keep metadata"
+      metadataNote: "EXIF, GPS, camera"
+      aiModels: "AI models"
+      ready: "Ready"
+      mbToDownload: mb => "${mb} MB to download"
+      upscaler: "Upscaler"
+      onPhone: "on phone"
+      mb: n => "${n} MB"
+      repairModels: "Repair models"
+      downloadMb: mb => "Download ${mb} MB"
+      footer: "Saved to Pictures/Lucid · Local ONNX"
+
+      // the modes
+      modeAi4: "AI 4×"
+      modeAi2: "AI 2×"
+      modeFast2: "Fast 2×"
+      modeFast4: "Fast 4×"
+      modeCutout: "Cutout"
+      modeBlur: "Blur"
+      modeEnhance: "Enhance"
+      modeRestore: "Restore"
+
+      // the models settings offers
+      srFast: "Fast"
+      srFastNote: "general photos · 4 MP · 3 min"
+      srBest: "Best"
+      srBestNote: "sharpest · 0.9 MP · 10 min"
+      srArt: "Art"
+      srArtNote: "drawings · 2.4 MP · 5 min"
+      mattePeople: "People"
+      mattePeopleNote: "hair by hair, about a second"
+      mattePeoplePlus: "People+"
+      mattePeoplePlusNote: "the cleanest edges, about two seconds"
+      matteObjects: "Objects"
+      matteObjectsNote: "pets and products, about a second"
+    }
+  }
+
+  // Redesigned Lucid app logo (explicit bright colors for un-tinted header Image).
+  asset icAppLogo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KICA8ZGVmcz4KICAgIDxjbGlwUGF0aCBpZD0iY2FyZCI+CiAgICAgIDxyZWN0IHg9IjM4IiB5PSI1NCIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIxNTIiIHJ4PSIzNCIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI1NiIgZmlsbD0iIzE2MUIyRSIvPgogIDxyZWN0IHg9IjQ0IiB5PSI2MiIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIxNTIiIHJ4PSIzNCIgZmlsbD0iIzBEMTAxRCIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjYXJkKSI+CiAgICA8cmVjdCB4PSIzOCIgeT0iNTQiIHdpZHRoPSIxNTIiIGhlaWdodD0iMTUyIiBmaWxsPSIjMkEzOTYzIi8+CiAgICA8Y2lyY2xlIGN4PSI4OCIgY3k9IjEwMiIgcj0iMTgiIGZpbGw9IiM3RENGRkYiLz4KICAgIDxwYXRoIGQ9Ik0zMiAyMDYgTDk0IDEyOCBMMTM4IDE3NCBMMTk2IDExNiBMMTk2IDIxMiBMMzIgMjEyIFoiIGZpbGw9IiM0RTczQ0EiLz4KICAgIDxwYXRoIGQ9Ik0zMiAyMDYgTDExMiAxNDYgTDE1NCAxODIgTDE5NiAxNTAgTDE5NiAyMTIgTDMyIDIxMiBaIiBmaWxsPSIjN0FBMkY3Ii8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjE4NiIgY3k9IjcwIiByPSI0MCIgZmlsbD0iIzE2MUIyRSIvPgogIDxjaXJjbGUgY3g9IjE4NiIgY3k9IjcwIiByPSIzMCIgZmlsbD0iIzJBMzk2MyIvPgogIDxwYXRoIGQ9Ik0xODYgMjggQzE4OSA1NSAyMDEgNjcgMjI4IDcwIEMyMDEgNzMgMTg5IDg1IDE4NiAxMTIgQzE4MyA4NSAxNzEgNzMgMTQ0IDcwIEMxNzEgNjcgMTgzIDU1IDE4NiAyOCBaIiBmaWxsPSIjRjJGN0ZGIi8+CiAgPHBhdGggZD0iTTE4NiA0NCBDMTg4IDYwIDE5NiA2OCAyMTIgNzAgQzE5NiA3MiAxODggODAgMTg2IDk2IEMxODQgODAgMTc2IDcyIDE2MCA3MCBDMTc2IDY4IDE4NCA2MCAxODYgNDQgWiIgZmlsbD0iIzdEQ0ZGRiIvPgo8L3N2Zz4="
+
+  // Material Icons (Apache 2.0) using currentColor so Image { tint: } adapts to light & dark themes.
+  asset icSettings = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNC0wLjMsMC4wNi0wLjYxLDAuMDYtMC45NGMwLTAuMzItMC4wMi0wLjY0LTAuMDctMC45NGwyLjAzLTEuNThjMC4xOC0wLjE0LDAuMjMtMC40MSwwLjEyLTAuNjFsLTEuOTItMy4zMmMtMC4xMi0wLjIyLTAuMzctMC4yOS0wLjU5LTAuMjJsLTIuMzksMC45NmMtMC41LTAuMzgtMS4wMy0wLjctMS42Mi0wLjk0TDE0LjQsMi44MWMtMC4wNC0wLjI0LTAuMjQtMC40MS0wLjQ4LTAuNDFoLTMuODRjLTAuMjQsMC0wLjQzLDAuMTctMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTksOC4xMiw1LjkyLDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjItMC4wOC0wLjQ3LDAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDgsMi42Niw5LjM0LDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiw0LjgsMTEuNjksNC44LDEyczAuMDIsMC42NCwwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0LTAuMjMsMC40MS0wLjEyLDAuNjFsMS45MiwzLjMyYzAuMTIsMC4yMiwwLjM3LDAuMjksMC41OSwwLjIybDIuMzktMC45NmMwLjUsMC4zOCwxLjAzLDAuNywxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCwwLjI0LDAuNDEsMC40OCwwLjQxaDMuODRjMC4yNCwwLDAuNDQtMC4xNywwLjQ3LTAuNDFsMC4zNi0yLjU0YzAuNTktMC4yNCwxLjEzLTAuNTYsMS42Mi0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDgsMC40NywwLDAuNTktMC4yMmwxLjkyLTMuMzJjMC4xMi0wLjIyLDAuMDctMC40Ny0wLjEyLTAuNjFMMTkuMTQsMTIuOTR6IE0xMiwxNS42Yy0xLjk4LDAtMy42LTEuNjItMy42LTMuNnMxLjYyLTMuNiwzLjYtMy42czMuNiwxLjYyLDMuNiwzLjZTMTMuOTgsMTUuNiwxMiwxNS42eiIvPjwvc3ZnPg=="
+  asset icBack = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjAgMTFINy44M2w1LjU5LTUuNTlMMTIgNGwtOCA4IDggOCAxLjQxLTEuNDFMNy44MyAxM0gyMHYtMnoiLz48L3N2Zz4="
+  asset icClose = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkgNi40MUwxNy41OSA1IDEyIDEwLjU5IDYuNDEgNSA1IDYuNDEgMTAuNTkgMTIgNSAxNy41OSA2LjQxIDE5IDEyIDEzLjQxIDE3LjU5IDE5IDE5IDE3LjU5IDEzLjQxIDEyeiIvPjwvc3ZnPg=="
+  asset icTrash = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNiAxOWMwIDEuMS45IDIgMiAyaDhjMS4xIDAgMi0uOSAyLTJWN0g2djEyek0xOSA0aC0zLjVsLTEtMWgtNWwtMSAxSDV2MmgxNFY0eiIvPjwvc3ZnPg=="
+  asset icAddPhoto = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkgN3YyLjk5cy0xLjk5LjAxLTIgMFY3aC0zcy4wMS0xLjk5IDAtMmgzVjJoMnYzaDN2MmgtM3ptLTMgNFY4aC0zVjVINWMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxMmMxLjEgMCAyLS45IDItMnYtOGgtM3pNNSAxOWwzLTQgMiAzIDMtNCA0IDVINXoiLz48L3N2Zz4="
+  asset icShare = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTggMTYuMDhjLS43NiAwLTEuNDQuMy0xLjk2Ljc3TDguOTEgMTIuN2MuMDUtLjIzLjA5LS40Ni4wOS0uN3MtLjA0LS40Ny0uMDktLjdsNy4wNS00LjExYy41NC41IDEuMjUuODEgMi4wNC44MSAxLjY2IDAgMy0xLjM0IDMtM3MtMS4zNC0zLTMtMy0zIDEuMzQtMyAzYzAgLjI0LjA0LjQ3LjA5LjdMOC4wNCA5LjgxQzcuNSA5LjMxIDYuNzkgOSA2IDljLTEuNjYgMC0zIDEuMzQtMyAzczEuMzQgMyAzIDNjLjc5IDAgMS41LS4zMSAyLjA0LS44MWw3LjEyIDQuMTZjLS4wNS4yMS0uMDguNDMtLjA4LjY1IDAgMS42MSAxLjMxIDIuOTIgMi45MiAyLjkyIDEuNjEgMCAyLjkyLTEuMzEgMi45Mi0yLjkycy0xLjMxLTIuOTItMi45Mi0yLjkyeiIvPjwvc3ZnPg=="
+  asset icUndo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIuNSA4Yy0yLjY1IDAtNS4wNS45OS02LjkgMi42LDIgN3Y5aDlsLTMuNjItMy42MmMxLjM5LTEuMTYgMy4xNi0xLjg4IDUuMTItMS44OCAzLjU0IDAgNi41NSAyLjMxIDcuNiA1LjVsMi4zNy0uNzhDMjEuMDggMTEuMDMgMTcuMTUgOCAxMi41IDh6Ii8+PC9zdmc+"
+  asset icSpark = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkgOWwxLjI1LTIuNzVMMjMgNWwtMi43NS0xLjI1TDE5IDFsLTEuMjUgMi43NUwxNSA1bDIuNzUgMS4yNUwxOSA5em0tNy41LjVMOSA0IDYuNSA5LjUgMSAxMmw1LjUgMi41TDkgMjBsMi41LTUuNUwxNyAxMmwtNS41LTIuNXpNMTkgMTVsLTEuMjUgMi43NUwxNSAxOWwyLjc1IDEuMjVMMTkgMjNsMS4yNS0yLjc1TDIzIDE5bC0yLjc1LTEuMjVMMTkgMTV6Ii8+PC9zdmc+"
+  asset icBolt = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTEgMjFoLTFsMS03SDcuNWMtLjU4IDAtLjU3LS4zMi0uMzgtLjY2LjE5LS4zNC4wNS0uMDguMDctLjEyQzguNDggMTAuOTQgMTAuNDIgNy41NCAxMyAzaDFsLTEgN2gzLjVjLjQ5IDAgLjU2LjMzLjQ3LjUxbC0uMDcuMTVDMTIuOTYgMTcuNTUgMTEgMjEgMTEgMjF6Ii8+PC9zdmc+"
+  asset icFast4 = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNCAxOGw4LjUtNkw0IDZ2MTJ6bTktMTJ2MTJsOC41LTZMMTMgNnoiLz48L3N2Zz4="
+  asset icCutout = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNOS42NCA3LjY0Yy4yMy0uNS4zNi0xLjA1LjM2LTEuNjQgMC0yLjIxLTEuNzktNC00LTRTMiAzLjc5IDIgNnMxLjc5IDQgNCA0Yy41OSAwIDEuMTQtLjEzIDEuNjQtLjM2TDEwIDEybC0yLjM2IDIuMzZDNy4xNCAxNC4xMyA2LjU5IDE0IDYgMTRjLTIuMjEgMC00IDEuNzktNCA0czEuNzkgNCA0IDQgNC0xLjc5IDQtNGMwLS41OS0uMTMtMS4xNC0uMzYtMS42NEwxMiAxNGw3IDdoM3YtMUw5LjY0IDcuNjR6TTYgOGMtMS4xIDAtMi0uODktMi0ycy45LTIgMi0yIDIgLjg5IDIgMi0uOSAyLTIgMnptMCAxMmMtMS4xIDAtMi0uODktMi0ycy45LTIgMi0yIDIgLjg5IDIgMi0uOSAyLTIgMnptNi03LjVjLS4yOCAwLS41LS4yMi0uNS0uNXMuMjItLjUuNS0uNS41LjIyLjUuNS0uMjIuNS0uNS41ek0xOSAzbC02IDYgMiAyIDctN1YzeiIvPjwvc3ZnPg=="
+  asset icEnhance = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNOSAxMS43NWMtLjY5IDAtMS4yNS41Ni0xLjI1IDEuMjVzLjU2IDEuMjUgMS4yNSAxLjI1IDEuMjUtLjU2IDEuMjUtMS4yNS0uNTYtMS4yNS0xLjI1LTEuMjV6bTYgMGMtLjY5IDAtMS4yNS41Ni0xLjI1IDEuMjVzLjU2IDEuMjUgMS4yNSAxLjI1IDEuMjUtLjU2IDEuMjUtMS4yNS0uNTYtMS4yNS0xLjI1LTEuMjV6TTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04IDAtLjI5LjAyLS41OC4wNS0uODYgMi4zNi0xLjA1IDQuMjMtMi45OCA1LjIxLTUuMzdDMTEuMDcgOC4zMyAxNC4wNSAxMCAxNy40MiAxMGMuNzggMCAxLjUzLS4wOSAyLjI1LS4yNi4yMS43MS4zMyAxLjQ3LjMzIDIuMjYgMCA0LjQxLTMuNTkgOC04IDh6Ii8+PC9zdmc+"
+  asset icRestore = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTMgM2MtNC45NyAwLTkgNC4wMy05IDlIMWwzLjg5IDMuODkuMDcuMTRMOSAxMkg2YzAtMy44NyAzLjEzLTcgNy03czcgMy4xMyA3IDctMy4xMyA3LTcgN2MtMS45MyAwLTMuNjgtLjc5LTQuOTQtMi4wNmwtMS40MiAxLjQyQzguMjcgMTkuOTkgMTAuNTEgMjEgMTMgMjFjNC45NyAwIDktNC4wMyA5LTlzLTQuMDMtOS05LTl6bS0xIDV2NWw0LjI4IDIuNTQuNzItMS4yMS0zLjUtMi4wOFY4SDEyeiIvPjwvc3ZnPg=="
+  asset icDownload = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNSAyMGgxNHYtMkg1djJ6TTE5IDloLTRWM0g5djZINWw3IDcgNy03eiIvPjwvc3ZnPg=="
+  asset icRefresh = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTcuNjUgNi4zNUMxNi4yIDQuOSAxNC4yMSA0IDEyIDRjLTQuNDIgMC03Ljk5IDMuNTgtNy45OSA4czMuNTcgOCA3Ljk5IDhjMy43MyAwIDYuODQtMi41NSA3LjczLTZoLTIuMDhjLS44MiAyLjMzLTMuMDQgNC01LjY1IDQtMy4zMSAwLTYtMi42OS02LTZzMi42OS02IDYtNmMxLjY2IDAgMy4xNC42OSA0LjIyIDEuNzhMMTMgMTFoN1Y0bC0yLjM1IDIuMzV6Ii8+PC9zdmc+"
+  asset icWarn = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMSAyMWgyMkwxMiAyIDEgMjF6bTEyLTNoLTJ2LTJoMnYyem0wLTRoLTJ2LTRoMnY0eiIvPjwvc3ZnPg=="
+  asset icError = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnptMSAxNWgtMnYtMmgydjJ6bTAtNGgtMlY3aDJ2NnoiLz48L3N2Zz4="
+  asset icInfo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnptMSAxNWgtMnYtNmgydjZ6bTAtOGgtMlY3aDJ2MnoiLz48L3N2Zz4="
+  asset icFormat = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjEgMTlWNWMwLTEuMS0uOS0yLTItMkg1Yy0xLjEgMC0yIC45LTIgMnYxNGMwIDEuMS45IDIgMiAyaDE0YzEuMSAwIDItLjkgMi0yek04LjUgMTMuNWwyLjUgMy4wMUwxNC41IDEybDQuNSA2SDVsMy41LTQuNXoiLz48L3N2Zz4="
+  asset icMeta = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMy4yIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik05IDJMNy4xNyA0SDRjLTEuMSAwLTIgLjktMiAydjEyYzAgMS4xLjkgMiAyIDJoMTZjMS4xIDAgMi0uOSAyLTJWNmMwLTEuMS0uOS0yLTItMmgtMy4xN0wxNSAySDl6bTMgMTVjLTIuNzYgMC01LTIuMjQtNS01czIuMjQtNSA1LTUgNSAyLjI0IDUgNS0yLjI0IDUtNSA1eiIvPjwvc3ZnPg=="
+  asset icModels = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTUgOUg5djZoNlY5em0tMiA0aC0ydi0yaDJ2MnptOC0yVjloLTJWN2MwLTEuMS0uOS0yLTItMmgtMlYzaC0ydjJoLTJWM0g5djJIN2MtMS4xIDAtMiAuOS0yIDJ2MkgzdjJoMnYySDN2MmgydjJjMCAxLjEuOSAyIDIgMmgydjJoMnYtMmgydjJoMnYtMmgyYzEuMSAwIDItLjkgMi0ydi0yaDJ2LTJoLTJ2LTJoMnptLTQgNkg3VjdoMTB2MTB6Ii8+PC9zdmc+"
+  // blur: one sharp thing, soft out-of-focus highlights behind it
+  asset icBlur = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iOC41IiBjeT0iMTIiIHI9IjMuNiIgZmlsbD0iY3VycmVudENvbG9yIi8+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjcuNSIgcj0iMy40IiBmaWxsPSJjdXJyZW50Q29sb3IiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iMTMiIHI9IjIuNiIgZmlsbD0iY3VycmVudENvbG9yIiBvcGFjaXR5PSIuMjIiLz48Y2lyY2xlIGN4PSIxNS41IiBjeT0iMTcuNSIgcj0iMi4yIiBmaWxsPSJjdXJyZW50Q29sb3IiIG9wYWNpdHk9Ii4xOCIvPjwvc3ZnPg=="
+
+
+  // ---- the engine ----------------------------------------------------------
+  // lucid.py rides inside this file; nothing is fetched over the network to
+  // run it. The installer writes it to ~/.local/share/lucid on first start,
+  // checks the SHA-256 of the bundle and of every file it wrote, and puts a
+  // file back when it was changed on disk, so what runs is what was reviewed.
+  // A failed try (Linux still starting) is retried after a minute.
+  let lucidDigest = "ff417ef61006a3080a75795bedd976b1b7237ec8323361b8b8b1d2e3a7afd428"
+  let lucidBootstrap = "import base64,fcntl,hashlib,json,lzma,os,re,sys,tempfile\nfrom pathlib import Path,PurePosixPath\ndigest='ff417ef61006a3080a75795bedd976b1b7237ec8323361b8b8b1d2e3a7afd428'\nencoded=sys.argv[1]\nif not re.fullmatch(r'[A-Za-z0-9+/=]+',encoded):\n    raise ValueError('invalid engine bundle')\ndecoder=lzma.LZMADecompressor(memlimit=64*1024*1024)\nraw=decoder.decompress(base64.b64decode(encoded,validate=True),max_length=2*1024*1024)\nif not decoder.eof or decoder.unused_data or hashlib.sha256(raw).hexdigest()!=digest:\n    raise ValueError('the engine bundle changed on its way here')\nfiles=json.loads(raw)\nbase=Path.home()/'.local/share/lucid'\nbase.mkdir(parents=True,exist_ok=True)\nwith (base/'install.lock').open('w') as lock:\n    fcntl.flock(lock,fcntl.LOCK_EX)\n    for name,text in files.items():\n        relative=PurePosixPath(name)\n        if relative.is_absolute() or '..' in relative.parts or len(relative.parts)!=1:\n            raise ValueError('invalid engine path')\n        data=text.encode('utf-8')\n        dest=base/name\n        if dest.is_file() and not dest.is_symlink() and hashlib.sha256(dest.read_bytes()).digest()==hashlib.sha256(data).digest():\n            continue\n        with tempfile.NamedTemporaryFile('wb',dir=base,delete=False) as handle:\n            handle.write(data)\n        os.replace(handle.name,dest)\n        if hashlib.sha256(dest.read_bytes()).digest()!=hashlib.sha256(data).digest():\n            raise ValueError('the engine did not write cleanly')\nprint(json.dumps(dict(ok=True,installed=True)))\n"
+  let lucidBundle = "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"
+  source now = clock every 1s
+  state installedFor = ""
+  state installStarted = 0
+  state installation = null
+  let installed = installedFor == lucidDigest && parseJson(installation).installed == true
+  when installedFor != lucidDigest {
+    installStarted = now ?? 0
+    installedFor = lucidDigest
+    installation = run("python3 -c ${sh(lucidBootstrap)} ${sh(lucidBundle)}")
+  }
+  every 30s { if !installed && (now ?? 0) - installStarted > 60 { installedFor = "" } }
+
+  source st = cmd("cat ~/.local/state/lucid/state.json 2>/dev/null || echo '{}'") every 1s json
+
+  state view = "studio"
+  state mode = "ai4"
+  state frac = 0.45
+  state sel = -1
+  state arming = ""                // the result whose delete button was tapped once
+  state zoom = 1
+  state panX = 0
+  state panY = 0
+  state draggingSplit = false
+  state dismissedErrorKey = ""
+  state fmt = "jpg" persist
+  state quality = 92 persist
+  state keepMeta = false persist
+  state suffix = "" persist
+
+  let modes = [
+    {id: "ai4", label: str.modeAi4, backend: "ai", scale: 4, icon: icSpark},
+    {id: "ai2", label: str.modeAi2, backend: "ai", scale: 2, icon: icSpark},
+    {id: "fast2", label: str.modeFast2, backend: "fast", scale: 2, icon: icBolt},
+    {id: "fast4", label: str.modeFast4, backend: "fast", scale: 4, icon: icFast4},
+    {id: "cutout", label: str.modeCutout, backend: "cutout", scale: 1, icon: icCutout},
+    {id: "blur", label: str.modeBlur, backend: "blur", scale: 1, icon: icBlur},
+    {id: "enhance", label: str.modeEnhance, backend: "enhance", scale: 1, icon: icEnhance},
+    {id: "restore", label: str.modeRestore, backend: "restore", scale: 1, icon: icRestore}
+  ]
+  // what Settings offers: the same models lucid.py knows, sizes and all
+  let srChoices = [
+    {id: "fast", label: str.srFast, note: str.srFastNote, mb: 10},
+    {id: "best", label: str.srBest, note: str.srBestNote, mb: 33},
+    {id: "art", label: str.srArt, note: str.srArtNote, mb: 9}
+  ]
+  let matteChoices = [
+    {id: "rvm", label: str.mattePeople, note: str.mattePeopleNote, mb: 15},
+    {id: "rvm50", label: str.mattePeoplePlus, note: str.mattePeoplePlusNote, mb: 103},
+    {id: "u2net", label: str.matteObjects, note: str.matteObjectsNote, mb: 176}
+  ]
+  let pick = first(modes.filter(m => m.id == mode))
+  let phase = st.phase ?? "idle"
+  let running = phase == "running" || phase == "setup" || phase == "picking"
+  let ready = st.setup.ai ?? false
+  let needsAi = mode == "ai4" || mode == "ai2" || mode == "cutout" || mode == "blur"
+  let blocked = needsAi && !ready
+  // the upscalers have a size they can chew through: warn before the tap,
+  // not after a failed job
+  let srCaps = {fast: 4.0, best: 0.9, art: 2.4}
+  let srCap = get(srCaps, st.setup.sr_model ?? "fast", 4.0)
+  let photoMP = (st.src_w ?? 0) * (st.src_h ?? 0) / 1000000
+  let overCap = pick.backend == "ai" && photoMP > srCap
+  // keyed on the failure itself, not the phase: it stays until dismissed,
+  // even after the app has gone back to idle
+  let errorKey = "${st.error_id ?? 0}:${st.error ?? ""}"
+  let showError = (st.error ?? "") != "" && dismissedErrorKey != errorKey
+  let etaLeft = max(0, round((st.eta ?? 0) * (100 - (st.pct ?? 0)) / 100))
+  let cardW = (screenWidth ?? 400) - 24
+  let shown = sel >= 0 && sel < len(st.recent ?? []) ? st.recent[sel] : st
+  let hasPhoto = shown.before != null
+  let hasResult = shown.after != null
+  let canAct = !running
+
+  on st.before {
+    zoom = 1
+    panX = 0
+    panY = 0
+    draggingSplit = false
+  }
+  when phase == "picking" {
+    zoom = 1
+    panX = 0
+    panY = 0
+    draggingSplit = false
+  }
+
+  Column {
+    fill: true
+    padding: [12, 8, 12, 0]
+    gap: 8
+
+    // ---- fixed top app bar: logo + highlighted wordmark on left, settings button anchored top-right
+    Row {
+      fill: width
+      align: center
+      gap: 10
+      padding: [0, 4, 0, 4]
+      if view == "studio" {
+        Row {
+          weight: 1
+          align: center
+          gap: 10
+          Box {
+            size: 34
+            radius: 9
+            clip: true
+            Image { src: icAppLogo; size: 34; label: "Lucid" }
+          }
+          Text {
+            text: "Lucid"
+            font: sans
+            fontSize: 22
+            fontWeight: 700
+            letterSpacing: -0.3
+            color: foreground
+          }
+        }
+        Box {
+          width: 44
+          height: 44
+          radius: 22
+          background: alpha(foreground, 0.06)
+          align: center
+          onTap: {
+            arming = ""
+            view = "settings"
+          }
+          Image { src: icSettings; size: 20; tint: foreground; label: str.settings }
+        }
+      } else {
+        Box {
+          width: 44
+          height: 44
+          radius: 22
+          background: alpha(foreground, 0.06)
+          align: center
+          onTap: view = "studio"
+          Image { src: icBack; size: 20; tint: foreground; label: str.back }
+        }
+        Text {
+          text: str.settings
+          font: sans
+          fontSize: 20
+          fontWeight: 700
+          weight: 1
+          color: foreground
+        }
+      }
+    }
+
+    // ---- scrollable body below fixed header
+    Column {
+      scroll: true
+      weight: 1
+      fill: width
+      gap: 10
+      padding: [0, 0, 0, 12]
+
+      if view == "settings" {
+        Settings { }
+      } else {
+        Studio { }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ studio
+  component Studio {
+    Column {
+      fill: width
+      gap: 10
+
+      if hasPhoto {
+        let aspect = max(shown.aspect ?? st.pair_aspect ?? 0.85, 0.25)
+        let maxH = min(360, (screenHeight ?? 800) * 0.40)
+        let h = min(cardW / aspect, maxH)
+        let imgW = min(cardW, h * aspect)
+        let drawW = imgW * zoom
+        let drawH = h * zoom
+        let maxPanX = max(0, (drawW - cardW) / 2)
+        let maxPanY = max(0, (drawH - h) / 2)
+        let cx = clamp(panX, -maxPanX, maxPanX)
+        let cy = clamp(panY, -maxPanY, maxPanY)
+        let drawX = (cardW - drawW) / 2 + cx
+        let drawY = (h - drawH) / 2 + cy
+
+        Box {
+          width: cardW
+          height: h
+          radius: 14
+          clip: true
+          background: alpha(foreground, 0.05)
+
+          Canvas {
+            fill: true
+            onPress: {
+              arming = ""
+              draggingSplit = hasResult && (zoom == 1 || abs(x - frac * cardW) <= 26)
+            }
+            onDrag: {
+              if zoom == 1 || draggingSplit {
+                if hasResult { frac = clamp(x / cardW, 0.03, 0.97) }
+              } else {
+                panX = clamp(panX + dx, -maxPanX, maxPanX)
+                panY = clamp(panY + dy, -maxPanY, maxPanY)
+              }
+            }
+            onDragEnd: draggingSplit = false
+            onTap: {
+              arming = ""
+              draggingSplit = false
+              if hasResult && zoom == 1 {
+                frac = clamp(x / cardW, 0.03, 0.97)
+              }
+            }
+            if hasResult {
+              // left of the split is the original, right of it the result
+              clip(0, 0, frac * cardW, h) { image(shown.before, drawX, drawY, drawW, drawH) }
+              clip(frac * cardW, 0, cardW * (1 - frac), h) { image(shown.after, drawX, drawY, drawW, drawH) }
+              rect(frac * cardW - 1, 0, 2, h, fill: white)
+              circle(frac * cardW, h / 2, 7, fill: alpha(black, 0.35), stroke: white, width: 2)
+              rect(10, h - 30, 54, 20, radius: 6, fill: alpha(black, 0.5))
+              text(str.before, 37, h - 20, size: 10, align: center, color: white)
+              rect(cardW - 64, h - 30, 54, 20, radius: 6, fill: alpha(accent, 0.8))
+              text(str.after, cardW - 37, h - 20, size: 10, align: center, color: white)
+            } else {
+              clip(0, 0, cardW, h) { image(shown.before, drawX, drawY, drawW, drawH) }
+            }
+          }
+
+          // ---- segmented zoom inspection pill (1× / 2× / 4×)
+          Row {
+            gap: 2
+            padding: 3
+            radius: 10
+            background: alpha(black, 0.5)
+            offset: [10, 10]
+            for z in [1, 2, 4] {
+              Text {
+                text: "${z}×"
+                style: label
+                bold: zoom == z
+                padding: [10, 7]
+                radius: 7
+                color: zoom == z ? background : white
+                background: zoom == z ? accent : transparent
+                onTap: {
+                  zoom = z
+                  if z == 1 {
+                    panX = 0
+                    panY = 0
+                  } else {
+                    let nmx = max(0, (imgW * z - cardW) / 2)
+                    let nmy = max(0, (h * z - h) / 2)
+                    panX = clamp(panX, -nmx, nmx)
+                    panY = clamp(panY, -nmy, nmy)
+                  }
+                  arming = ""
+                }
+              }
+            }
+          }
+
+          if hasResult {
+            if arming == shown.out {
+              Row {
+                gap: 4
+                align: center
+                padding: [12, 9]
+                radius: 999
+                background: red
+                offset: [cardW - 96, 10]
+                onTap: {
+                  run("python3 ~/.local/share/lucid/lucid.py delete ${sh(shown.out)}")
+                  arming = ""
+                  sel = -1
+                }
+                Image { src: icTrash; size: 15; tint: white; label: str.confirmDelete }
+                Text { text: str.delete; style: label; bold: true; color: white }
+              }
+            } else {
+              Box {
+                width: 40
+                height: 40
+                radius: 20
+                border: 1
+                borderColor: alpha(white, 0.3)
+                align: center
+                background: alpha(black, 0.5)
+                offset: [cardW - 50, 10]
+                onTap: arming = shown.out
+                Image { src: icTrash; size: 18; tint: white; label: str.delete }
+              }
+            }
+          }
+        }
+
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          Text { text: shown.name ?? st.name ?? "photo"; style: small; color: foreground; weight: 1; maxLines: 1 }
+          Text {
+            text: shown.ms != null ? "${round(shown.ms / 100) / 10}s · ${shown.w ?? st.out_w}×${shown.h ?? st.out_h}" : (st.src_w != null && st.src_h != null ? "${st.src_w}×${st.src_h}" : "")
+            style: muted
+          }
+        }
+      } else {
+        // ---- tappable empty-state card
+        Box {
+          width: cardW
+          height: min(cardW * 0.72, 280)
+          radius: 14
+          clip: true
+          background: alpha(foreground, 0.04)
+          border: 1
+          borderColor: alpha(foreground, 0.10)
+          align: center
+          onTap: {
+            arming = ""
+            if !running {
+              run("python3 ~/.local/share/lucid/lucid.py pick")
+            }
+          }
+          Column {
+            gap: 12
+            align: center
+            padding: [24, 0]
+            Box {
+              width: 56
+              height: 56
+              radius: 28
+              align: center
+              background: alpha(accent, 0.14)
+              Image { src: icAddPhoto; size: 28; tint: accent; label: str.pickPhoto }
+            }
+            Text { text: str.pickPhoto; style: title; color: foreground; align: center }
+          }
+        }
+      }
+
+      // ---- progress card
+      if phase == "running" || phase == "setup" {
+        Column {
+          fill: width
+          gap: 8
+          padding: [12, 10]
+          radius: 12
+          background: surface ?? alpha(foreground, 0.04)
+          border: 1
+          borderColor: border ?? alpha(foreground, 0.08)
+          Row {
+            fill: width
+            align: center
+            gap: 10
+            Text {
+              text: phase == "setup" ? (st.stage ?? str.settingUp) : "${pick.label} · ${st.stage ?? str.working}"
+              style: small
+              color: foreground
+              weight: 1
+              maxLines: 1
+            }
+            Text { text: "${round(st.pct ?? 0)}%"; style: small; bold: true; color: accent }
+            if phase == "running" {
+              Box {
+                width: 40
+                height: 40
+                radius: 20
+                align: center
+                background: alpha(foreground, 0.08)
+                onTap: {
+                  arming = ""
+                  run("python3 ~/.local/share/lucid/lucid.py cancel")
+                }
+                Image { src: icClose; size: 18; tint: foreground; label: str.cancel }
+              }
+            }
+          }
+          Progress { value: st.pct ?? 0; color: accent; track: alpha(foreground, 0.10) }
+          if phase == "running" && etaLeft >= 45 {
+            Text {
+              text: etaLeft >= 90 ? str.etaMinutes(max(1, round(etaLeft / 60))) : str.etaMinute
+              style: muted
+              maxLines: 1
+            }
+          }
+        }
+      }
+
+      if phase == "picking" {
+        Text { text: str.choosing; style: muted }
+      }
+
+      // ---- dismissible MD3 error card
+      if showError {
+        Row {
+          fill: width
+          gap: 10
+          align: center
+          padding: [12, 8]
+          radius: 12
+          background: alpha(red, 0.12)
+          border: 1
+          borderColor: alpha(red, 0.35)
+          Image { src: icError; size: 18; tint: red; label: str.errorTitle }
+          Text {
+            text: st.error ?? str.somethingWrong
+            style: small
+            color: red
+            weight: 1
+            maxLines: 3
+          }
+          Box {
+            width: 40
+            height: 40
+            radius: 20
+            align: center
+            background: alpha(red, 0.14)
+            onTap: dismissedErrorKey = errorKey
+            Image { src: icClose; size: 18; tint: red; label: str.dismissError }
+          }
+        }
+      }
+
+      // ---- modes: two even rows of three icon-led MD3 cards
+      Grid {
+        columns: 3
+        gap: 8
+        for m in modes {
+          let selected = mode == m.id
+          let modeNeedsAi = m.id == "ai4" || m.id == "ai2" || m.id == "cutout" || m.id == "blur"
+          Box {
+            radius: 14
+            clip: true
+            background: selected ? alpha(accent, 0.16) : alpha(foreground, 0.05)
+            border: 1
+            borderColor: selected ? alpha(accent, 0.6) : alpha(foreground, 0.10)
+            onTap: {
+              mode = m.id
+              arming = ""
+            }
+            Column {
+              fill: width
+              align: center
+              gap: 4
+              padding: [8, 10]
+              Image { src: m.icon; size: 20; tint: selected ? accent : foreground; label: m.label }
+              Text { text: m.label; style: label; bold: selected; color: selected ? accent : foreground; align: center; maxLines: 1 }
+            }
+            if !ready && modeNeedsAi {
+              Row {
+                fill: width
+                justify: end
+                padding: [0, 6, 6, 0]
+                Image { src: icDownload; size: 12; tint: yellow; label: str.needsModel }
+              }
+            }
+          }
+        }
+      }
+
+      // ---- cutout + JPG transparency handling
+      if mode == "cutout" && fmt == "jpg" {
+        Row {
+          fill: width
+          gap: 8
+          align: center
+          padding: [12, 8]
+          radius: 12
+          background: alpha(yellow, 0.12)
+          border: 1
+          borderColor: alpha(yellow, 0.35)
+          Image { src: icWarn; size: 18; tint: yellow; label: str.warning }
+          Text {
+            text: str.jpgNoAlpha
+            style: small
+            color: foreground
+            weight: 1
+            maxLines: 2
+          }
+          Row {
+            padding: [12, 8]
+            radius: 999
+            align: center
+            background: alpha(accent, 0.16)
+            onTap: {
+              fmt = "png"
+              arming = ""
+            }
+            Text { text: "PNG"; style: label; bold: true; color: accent }
+          }
+          Row {
+            padding: [12, 8]
+            radius: 999
+            align: center
+            background: alpha(accent, 0.16)
+            onTap: {
+              fmt = "webp"
+              arming = ""
+            }
+            Text { text: "WebP"; style: label; bold: true; color: accent }
+          }
+        }
+      }
+
+      // ---- AI upscalers can't take any size: say so before the tap
+      if overCap {
+        Row {
+          fill: width
+          gap: 8
+          align: center
+          padding: [12, 8]
+          radius: 12
+          background: alpha(yellow, 0.12)
+          border: 1
+          borderColor: alpha(yellow, 0.35)
+          Image { src: icWarn; size: 18; tint: yellow; label: str.warning }
+          Text {
+            text: str.tooLarge(fixed(photoMP, 1), st.setup.sr_model ?? "fast", fixed(srCap, 1))
+            style: small
+            color: foreground
+            weight: 1
+            maxLines: 3
+          }
+          Row {
+            padding: [12, 8]
+            radius: 999
+            align: center
+            background: alpha(accent, 0.16)
+            onTap: {
+              mode = "fast4"
+              arming = ""
+            }
+            Text { text: str.modeFast4; style: label; bold: true; color: accent }
+          }
+        }
+      }
+
+      // ---- primary MD3 Filled Button
+      Row {
+        fill: width
+        gap: 8
+        align: center
+        justify: center
+        padding: [20, 13]
+        radius: 999
+        background: canAct && !overCap ? accent : alpha(foreground, 0.08)
+        onTap: {
+          arming = ""
+          if !running && !overCap {
+            if blocked {
+              run("setsid python3 ~/.local/share/lucid/lucid.py setup >/dev/null 2>&1 &")
+            } else if !hasPhoto {
+              run("python3 ~/.local/share/lucid/lucid.py pick")
+            } else {
+              sel = -1
+              zoom = 1
+              panX = 0
+              panY = 0
+              draggingSplit = false
+              run("python3 ~/.local/share/lucid/lucid.py start ${sh(pick.backend)} ${sh(pick.scale)} ${sh(fmt)} ${sh(int(quality))} ${sh(keepMeta ? 1 : 0)} ${sh(suffix)}")
+            }
+          }
+        }
+        Image {
+          src: blocked ? icDownload : hasPhoto ? icSpark : icAddPhoto
+          size: 18
+          tint: canAct && !overCap ? background : muted
+          label: overCap ? str.photoTooLarge : blocked ? str.downloadModels : hasPhoto ? str.run(pick.label) : str.choosePhoto
+        }
+        Text {
+          text: phase == "setup" ? str.downloading : phase == "picking" ? str.picking : phase == "running" ? str.workingNow : overCap ? str.tooLargeFor(pick.label) : blocked ? str.downloadModels : hasPhoto ? str.run(pick.label) : str.choosePhoto
+          bold: true
+          color: canAct && !overCap ? background : muted
+        }
+      }
+
+      // ---- secondary MD3 Filled Tonal Buttons
+      if (hasResult && !running) || hasPhoto {
+        Row {
+          fill: width
+          gap: 10
+          if hasResult && !running {
+            Row {
+              gap: 6
+              align: center
+              padding: [14, 9]
+              radius: 999
+              background: alpha(accent, 0.14)
+              onTap: {
+                arming = ""
+                run("python3 ~/.local/share/lucid/lucid.py share ${sh(shown.out ?? "")}")
+              }
+              Image { src: icShare; size: 16; tint: accent; label: str.share }
+              Text { text: str.share; style: small; bold: true; color: accent }
+            }
+          }
+          if hasPhoto {
+            Row {
+              gap: 6
+              align: center
+              padding: [14, 9]
+              radius: 999
+              background: alpha(foreground, 0.06)
+              onTap: {
+                arming = ""
+                zoom = 1
+                panX = 0
+                panY = 0
+                draggingSplit = false
+                if !running {
+                  run("python3 ~/.local/share/lucid/lucid.py pick")
+                }
+              }
+              Image { src: icAddPhoto; size: 16; tint: foreground; label: str.newPhoto }
+              Text { text: str.newPhoto; style: small; bold: true; color: foreground }
+            }
+          }
+        }
+      }
+
+      if hasPhoto && !hasResult {
+        Text {
+          text: str.hint
+          style: muted
+          maxLines: 2
+        }
+      }
+
+      if !ready && phase != "setup" {
+        Text {
+          text: str.modelsNote(st.setup.need_mb ?? 0)
+          style: muted
+          maxLines: 2
+        }
+      }
+
+      // ---- what was made in this session
+      if len(st.recent ?? []) > 0 {
+        Row {
+          fill: width
+          align: center
+          Text { text: str.thisSession; style: label; color: muted; weight: 1 }
+          if sel >= 0 {
+            Row {
+              gap: 5
+              align: center
+              padding: [12, 7]
+              radius: 999
+              background: alpha(accent, 0.14)
+              onTap: {
+                sel = -1
+                frac = 0.45
+                zoom = 1
+                panX = 0
+                panY = 0
+                draggingSplit = false
+                arming = ""
+              }
+              Image { src: icUndo; size: 14; tint: accent; label: str.latest }
+              Text { text: str.latest; style: label; bold: true; color: accent }
+            }
+          }
+        }
+        Row {
+          fill: width
+          gap: 8
+          for r, i in take(st.recent, 3) {
+            Box {
+              width: (cardW - 16) / 3
+              height: 104
+              radius: 10
+              clip: true
+              border: 2
+              borderColor: sel == i ? accent : alpha(foreground, 0.08)
+              onTap: {
+                sel = i
+                frac = 0.45
+                zoom = 1
+                panX = 0
+                panY = 0
+                draggingSplit = false
+                arming = ""
+              }
+              Image { src: r.after ?? r.before; fit: cover }
+              Row {
+                offset: [5, 77]
+                Text {
+                  text: r.label ?? ""
+                  style: label
+                  color: white
+                  padding: [5, 2]
+                  radius: 5
+                  background: alpha(black, 0.5)
+                }
+              }
+              if arming == r.out {
+                Box {
+                  width: (cardW - 16) / 3
+                  height: 104
+                  background: alpha(black, 0.6)
+                  align: center
+                  onTap: arming = ""
+                  Row {
+                    gap: 4
+                    align: center
+                    padding: [10, 6]
+                    radius: 999
+                    background: red
+                    onTap: {
+                      run("python3 ~/.local/share/lucid/lucid.py delete ${sh(r.out)}")
+                      arming = ""
+                      sel = -1
+                    }
+                    Image { src: icTrash; size: 14; tint: white; label: str.confirmDelete }
+                    Text { text: str.delete; style: label; bold: true; color: white }
+                  }
+                }
+              } else {
+                Box {
+                  width: 32
+                  height: 32
+                  radius: 16
+                  border: 1
+                  borderColor: alpha(white, 0.35)
+                  align: center
+                  background: alpha(black, 0.5)
+                  offset: [(cardW - 16) / 3 - 37, 5]
+                  onTap: arming = r.out
+                  Image { src: icTrash; size: 15; tint: white; label: str.delete }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      Spacer { height: 24 }
+    }
+  }
+
+  // ---------------------------------------------------------------- settings
+  component Settings {
+    Column {
+      fill: width
+      gap: 12
+      padding: [2, 0]
+
+      // ---- Output card
+      Column {
+        fill: width
+        gap: 10
+        padding: [14, 12]
+        radius: 14
+        background: alpha(foreground, 0.04)
+        border: 1
+        borderColor: alpha(foreground, 0.09)
+
+        Row {
+          fill: width
+          gap: 8
+          align: center
+          Image { src: icFormat; size: 18; tint: accent; label: str.formatTitle }
+          Text { text: str.output; style: label; bold: true; color: foreground }
+        }
+
+        Flow {
+          gap: 8
+          for f in ["jpg", "png", "webp"] {
+            Row {
+              padding: [16, 8]
+              radius: 999
+              align: center
+              background: fmt == f ? alpha(accent, 0.16) : alpha(foreground, 0.05)
+              border: 1
+              borderColor: fmt == f ? alpha(accent, 0.6) : alpha(foreground, 0.10)
+              onTap: fmt = f
+              Text {
+                text: upper(f)
+                style: small
+                bold: fmt == f
+                color: fmt == f ? accent : muted
+              }
+            }
+          }
+        }
+
+        if fmt == "jpg" {
+          Row {
+            fill: width
+            gap: 6
+            align: center
+            Image { src: icInfo; size: 14; tint: muted; label: str.note }
+            Text {
+              text: str.jpgNote
+              style: muted
+              weight: 1
+              maxLines: 2
+            }
+          }
+        }
+
+        if fmt != "png" {
+          Row {
+            fill: width
+            Text { text: str.quality; style: small; color: foreground; weight: 1 }
+            Text { text: "${round(quality)}%"; style: small; bold: true; color: accent }
+          }
+          Slider { value: quality; min: 60; max: 100; step: 1; color: accent; track: alpha(foreground, 0.12); onChange: quality = value }
+        }
+
+        Column {
+          fill: width
+          gap: 4
+          Text { text: str.fileName; style: label; color: muted }
+          Row {
+            fill: width
+            gap: 6
+            align: center
+            Text { text: "photo"; style: small; color: muted }
+            Input { text: suffix; placeholder: str.suffixPlaceholder; underline: true; weight: 1; onChange: suffix = value }
+            Text { text: ".${fmt}"; style: small; color: muted }
+          }
+          Text {
+            text: suffix == "" ? str.suffixEmpty(fmt) : str.suffixSet(suffix, fmt)
+            style: muted
+            maxLines: 2
+          }
+        }
+      }
+
+      // ---- Metadata card
+      Row {
+        fill: width
+        align: center
+        gap: 12
+        padding: [14, 12]
+        radius: 14
+        background: alpha(foreground, 0.04)
+        border: 1
+        borderColor: alpha(foreground, 0.09)
+        Image { src: icMeta; size: 18; tint: accent; label: str.metadata }
+        Column {
+          weight: 1
+          gap: 2
+          Text { text: str.keepMetadata; style: small; bold: true; color: foreground }
+          Text { text: str.metadataNote; style: muted; maxLines: 1 }
+        }
+        Slider {
+          width: 70
+          value: keepMeta ? 1 : 0
+          max: 1
+          step: 1
+          color: accent
+          track: alpha(foreground, 0.12)
+          onChange: keepMeta = value > 0.5
+        }
+      }
+
+      // ---- Models card: pick what runs, and see what that costs
+      Column {
+        fill: width
+        gap: 10
+        padding: [14, 12]
+        radius: 14
+        background: alpha(foreground, 0.04)
+        border: 1
+        borderColor: alpha(foreground, 0.09)
+        Row {
+          fill: width
+          gap: 8
+          align: center
+          Image { src: icModels; size: 18; tint: accent; label: str.aiModels }
+          Text { text: str.aiModels; style: label; bold: true; color: foreground; weight: 1 }
+          Text {
+            text: ready ? str.ready : str.mbToDownload(st.setup.need_mb ?? 0)
+            style: label
+            color: ready ? green : yellow
+          }
+        }
+
+        Text { text: str.upscaler; style: label; color: muted }
+        for m in srChoices {
+          let isOn = st.setup.sr_model == m.id
+          let have = get(st.setup.models.sr, m.id, false)
+          Row {
+            fill: width
+            gap: 10
+            align: center
+            padding: [12, 9]
+            radius: 12
+            background: isOn ? alpha(accent, 0.14) : alpha(foreground, 0.03)
+            border: 1
+            borderColor: isOn ? alpha(accent, 0.55) : alpha(foreground, 0.08)
+            onTap: {
+              if !running && !isOn {
+                run("python3 ~/.local/share/lucid/lucid.py set sr_model ${sh(m.id)}")
+              }
+            }
+            Column {
+              weight: 1
+              gap: 1
+              Text { text: m.label; style: small; bold: true; color: isOn ? accent : foreground }
+              Text { text: m.note; style: muted; maxLines: 2 }
+            }
+            Text {
+              text: have ? str.onPhone : str.mb(m.mb)
+              style: label
+              color: have ? green : muted
+            }
+          }
+        }
+
+        Text { text: str.modeCutout; style: label; color: muted }
+        for m in matteChoices {
+          let isOn = st.setup.matte_model == m.id
+          let have = get(st.setup.models.matte, m.id, false)
+          Row {
+            fill: width
+            gap: 10
+            align: center
+            padding: [12, 9]
+            radius: 12
+            background: isOn ? alpha(accent, 0.14) : alpha(foreground, 0.03)
+            border: 1
+            borderColor: isOn ? alpha(accent, 0.55) : alpha(foreground, 0.08)
+            onTap: {
+              if !running && !isOn {
+                run("python3 ~/.local/share/lucid/lucid.py set matte_model ${sh(m.id)}")
+              }
+            }
+            Column {
+              weight: 1
+              gap: 1
+              Text { text: m.label; style: small; bold: true; color: isOn ? accent : foreground }
+              Text { text: m.note; style: muted; maxLines: 2 }
+            }
+            Text {
+              text: have ? str.onPhone : str.mb(m.mb)
+              style: label
+              color: have ? green : muted
+            }
+          }
+        }
+
+        Row {
+          fill: width
+          gap: 8
+          align: center
+          justify: center
+          padding: [16, 10]
+          radius: 999
+          background: ready ? alpha(accent, 0.14) : accent
+          onTap: {
+            if !running {
+              run("setsid python3 ~/.local/share/lucid/lucid.py setup >/dev/null 2>&1 &")
+            }
+          }
+          Image {
+            src: ready ? icRefresh : icDownload
+            size: 18
+            tint: ready ? accent : background
+            label: ready ? str.repairModels : str.downloadModels
+          }
+          Text {
+            text: ready ? str.repairModels : st.setup.need_mb > 0 ? str.downloadMb(st.setup.need_mb) : str.downloadModels
+            style: small
+            bold: true
+            color: ready ? accent : background
+          }
+        }
+      }
+
+      Text {
+        text: str.footer
+        style: muted
+        align: center
+      }
+
+      Spacer { height: 24 }
+    }
+  }
+}
+
