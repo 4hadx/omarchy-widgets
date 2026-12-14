@@ -8,7 +8,7 @@ app "owl share" {
   meta {
     owl: 24
     description: "Pick a file and get its link or its QR code: the whole OWL file travels inside, and the other phone opens it in the launcher"
-    version: "1.0.0"
+    version: "1.0.1"
     license: "MIT"
     category: "system"
   }
@@ -117,7 +117,7 @@ for folder in (base, os.path.join(base, ".removed")):
 
 items.sort(key=lambda x: x["name"].lower())
 print(json.dumps(items, ensure_ascii=False))
-PY""") every 30s json
+PY""") every 5m json
 
   state q = ""
   state picked = ""
@@ -180,11 +180,16 @@ try:
         sys.exit()
     with open(path, encoding="utf-8", errors="replace") as f:
         text = f.read()
-    # page: and order: say where the file sits here, not where it goes
+    # page: and order: say where the file sits here, not where it goes. Only the file's own,
+    # at the indent of its first setting: deeper ones are part of the code.
     keep = []
+    top = None
     for line in text.splitlines(True):
         s = line.lstrip(" ")
-        if s.startswith("page:") or s.startswith("order:"):
+        indent = len(line) - len(s)
+        if top is None and indent > 0 and s.strip() and not s.startswith("//"):
+            top = indent
+        if indent == top and (s.startswith("page:") or s.startswith("order:")):
             continue
         keep.append(line)
     text = "".join(keep)
