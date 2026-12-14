@@ -28,7 +28,7 @@ Quickshell draws everything; `Owl.js` decides what. Each widget is compiled
 once, its sources update values, and only a render tree of plain objects
 reaches QML, so a source that changes a number redraws that number. Sources
 run only while the widget is shown (`active`). An animated widget draws on a
-clock at the host's `frameRate`, and the clock runs only while something on
+clock at its own `fps`, up to the host's `frameRate`, and the clock runs only while something on
 screen reads `time` -- the tree, or a Canvas's drawing -- so a player's bars
 cost nothing while nothing plays. A Canvas whose drawing doesn't read `time`
 is not painted again by the clock.
@@ -60,7 +60,7 @@ launcher's long-press editing.
 
 `OwlHost` is where a shell differs: fonts, the scale (`dp`), where persisted
 state lives, how `terminal()`/`app()`/`url()`/`launcher()` start things, what
-`android.media` reads (MPRIS by default), how many frames a second an
+`android.media` reads (MPRIS by default), the most frames a second an
 animated widget draws (`frameRate`, 30), and a hook for an on-screen keyboard.
 
 ## How faithful it is
@@ -135,7 +135,7 @@ Where it differs, because Android is not here:
   `calendar(...)` and `airpods("request")` report that there's nothing to ask.
 - **android.motion** is a desktop's, without a gyroscope or accelerometer:
   `available` false and the rest 0, as the launcher gives it on a phone without
-  them. **every frame** runs at the OwlHost's `frameRate` while the widget shows,
+  them. **every frame** runs at the widget's `fps`, up to the OwlHost's `frameRate`, while it shows,
   with `dt` at most 0.1 s, as on the launcher. `dot` on `android.drawer`'s apps
   (owl 20) never shows, since the drawer here has no apps.
 - **scene(...)** (owl 22) is drawn on the same 2D canvas as the rest: its
