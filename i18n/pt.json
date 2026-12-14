@@ -504,6 +504,14 @@
         "description": "Upcoming events from one or more Google calendars (or any iCal link). Tap for the full agenda, quick add (\"dentist friday at 3pm\") and settings: calendars, colors, days ahead"
       }
     },
+    "codebyahad/anime-list": {
+      "name": "lista de animes",
+      "description": "Sua lista de animes para ver e o que você está assistindo, com progresso dos episódios e capas, a partir de um perfil público do MyAnimeList ou AniList",
+      "source": {
+        "name": "anime list",
+        "description": "Your anime watchlist and what you are watching, with episode progress and artwork, from a public MyAnimeList or AniList profile"
+      }
+    },
     "codercat346/taskwatch": {
       "name": "taskwatch",
       "description": "Processos e memória num relance: CPU recente, RAM residente, a contagem em execução e um toque para encerrar ou matar um processo.",
@@ -790,6 +798,14 @@
       "source": {
         "name": "stocks",
         "description": "Prices for the tickers you pick (stocks, ETFs, crypto as BTC-USD), as a list, a heatmap or one big chart."
+      }
+    },
+    "fmb4910-ops/moneda": {
+      "name": "moneda",
+      "description": "Moeda antiga realista em pixel art, sem texto: um trevo de quatro folhas na cara e um \"1\" na coroa. Toque para girá-la no lugar; ela cai em um ângulo aleatório.",
+      "source": {
+        "name": "moneda",
+        "description": "Realistic pixel-art ancient coin with no text: a four-leaf clover on heads and a \"1\" on tails. Tap the coin to flip it in place; it lands rotated at a random angle."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1654,6 +1670,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "jsownz/omasweeper": {
+      "name": "omasweeper",
+      "description": "Quebra-cabeça de achar minas em blocos para a tela inicial: tabuleiros fácil, médio e difícil, melhores tempos por nível e estilo arcade de 8 bits.",
+      "source": {
+        "name": "omasweeper",
+        "description": "Blocky mine-finding puzzle for your home screen: Easy, Medium and Hard boards, per-level best times, 8-bit arcade styling."
       }
     },
     "juandevgado/key-app-launcher-t9": {
@@ -3776,6 +3800,14 @@
         "description": "Sudoku in a terminal tile: every puzzle has exactly one solution. Picture grid, tap and keyboard play, pencil notes, check, hints, undo, pausable timer, 3 levels, saved game. Node.js only."
       }
     },
+    "vojtovr9-spec/terminal-player": {
+      "name": "player de terminal",
+      "description": "Controles em estilo de terminal para a música que toca em qualquer app do celular, no espírito do CLIamp",
+      "source": {
+        "name": "terminal player",
+        "description": "Terminal-style controls for the music playing in any phone app, in the spirit of CLIamp"
+      }
+    },
     "vorwes/weather-wear": {
       "name": "clima e roupa",
       "description": "Clima local e sugestões práticas de roupa com preferências salvas. Requer o Codex instalado e logado.",
@@ -4034,6 +4066,14 @@
         "description": "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"
       }
     },
+    "avilbopalia/lucid": {
+      "name": "lucid",
+      "description": "Estúdio de fotos offline: ampliação 4x com IA, remoção e desfoque do fundo, melhoria de retratos e restauração de fotos antigas. Sem conta, sem anúncios, sem envio, sem limite.",
+      "source": {
+        "name": "lucid",
+        "description": "Offline photo studio: 4x AI upscaling, background removal and blur, portrait enhance and old-photo restore. No account, no ads, no upload, no limit."
+      }
+    },
     "bashln/mahjong": {
       "name": "mahjong",
       "description": "Paciência Mahjong em pixel art 16 bits com bandeja de 2 espaços, habilidades e ranking anônimo da Liga (só apelido aleatório editável e pontuação, zero dados pessoais)",
@@ -4056,6 +4096,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunocorisco86/cypher-draw": {
+      "name": "cypher-draw",
+      "description": "Sorteio retrô cypherpunk para festas, com pirotecnia em matriz de pontos: sorteia sem repetir, para as confraternizações de fim de ano.",
+      "source": {
+        "name": "cypher-draw",
+        "description": "Cypherpunk retro party raffle with dot-matrix pyrotechnics — draws without repeating for year-end gatherings."
       }
     },
     "brunozer0/cinearchive": {
@@ -4234,6 +4282,14 @@
         "description": "Notes with a live graph in the ODDFRAME style: shared tags, mentions and [[links]] pull notes together; also opens the .md files of a folder you pick."
       }
     },
+    "kotyarastih-droid/owl-share": {
+      "name": "compartilhar owl",
+      "description": "Escolha um arquivo e receba o link ou o código QR dele: o arquivo OWL inteiro vai dentro, e o outro celular o abre no launcher",
+      "source": {
+        "name": "owl share",
+        "description": "Pick a file and get its link or its QR code: the whole OWL file travels inside, and the other phone opens it in the launcher"
+      }
+    },
     "liapunartem/agy-chat": {
       "name": "Agy Chat",
       "description": "Chat gráfico para o Antigravity CLI (agy) via ACP com aprovação de ferramentas, projetos, sessões paralelas, modelo e nível de raciocínio, cotas e anexos.",
@@ -4272,6 +4328,14 @@
       "source": {
         "name": "solitaire",
         "description": "Classic Klondike solitaire: tap a card to send it where it fits, draw one or three, undo, auto-finish"
+      }
+    },
+    "phoenixbyrd/atom-trap": {
+      "name": "armadilha de átomos",
+      "description": "Prenda os átomos que quicam: construa paredes, capture mais de 75% da câmara e vença o relógio. Com as regras do clássico do Windows 95",
+      "source": {
+        "name": "atom trap",
+        "description": "Trap the bouncing atoms: build walls, capture over 75% of the chamber and beat the clock. With the rules of the Windows 95 classic"
       }
     },
     "phoenixbyrd/irc": {
@@ -4908,6 +4972,14 @@
         "description": "A Material 3 daily dash: clock and week, weather, quick tiles, media, phone stats and notifications on tonal cards"
       }
     },
+    "erickwendel/sky-net": {
+      "name": "sky.net",
+      "description": "Aviões ao vivo em um globo 3D: do planeta até a sua rua com zoom; toque em um avião para ver a rota. Funciona offline com dados salvos; poupa bateria, só se anima quando está na tela.",
+      "source": {
+        "name": "sky.net",
+        "description": "Live aircraft on a 3D globe: zoom from the planet to your street, tap a plane for its route. Works offline from saved planes and maps; light on battery, it animates only while on screen."
+      }
+    },
     "fullmetallcoyote-code/khronometrazh-vyezda": {
       "name": "cronômetro de saída",
       "description": "Cronometragem em tela cheia da saída de uma equipe de bombeiros, passo a passo, com exportação para arquivo de texto. Em russo",
@@ -5082,6 +5154,14 @@
       "source": {
         "name": "productivity terminal",
         "description": "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"
+      }
+    },
+    "khurramrizvi/fastlane": {
+      "name": "fastlane",
+      "description": "Tela em linha do tempo: relógio de estilo editorial, um eixo vertical contínuo do futuro ao passado e um dock de apps recentes ao alcance do polegar",
+      "source": {
+        "name": "fastlane",
+        "description": "Fastlane timeline face: sculpted editorial clock, continuous future-to-past vertical spine, and a thumb-reachable recent apps dock"
       }
     },
     "khurramrizvi/moon": {

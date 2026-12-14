@@ -504,6 +504,14 @@
         "description": "Upcoming events from one or more Google calendars (or any iCal link). Tap for the full agenda, quick add (\"dentist friday at 3pm\") and settings: calendars, colors, days ahead"
       }
     },
+    "codebyahad/anime-list": {
+      "name": "动漫清单",
+      "description": "你的待看和在看动漫，带集数进度和封面，来自公开的 MyAnimeList 或 AniList 个人主页",
+      "source": {
+        "name": "anime list",
+        "description": "Your anime watchlist and what you are watching, with episode progress and artwork, from a public MyAnimeList or AniList profile"
+      }
+    },
     "codercat346/taskwatch": {
       "name": "taskwatch",
       "description": "进程和内存一览：近期 CPU、常驻内存、运行数量，一键终止或强杀进程。",
@@ -790,6 +798,14 @@
       "source": {
         "name": "stocks",
         "description": "Prices for the tickers you pick (stocks, ETFs, crypto as BTC-USD), as a list, a heatmap or one big chart."
+      }
+    },
+    "fmb4910-ops/moneda": {
+      "name": "moneda",
+      "description": "写实像素风古币，没有文字：正面是四叶草，背面是“1”。点一下让它原地翻转，落下时角度随机。",
+      "source": {
+        "name": "moneda",
+        "description": "Realistic pixel-art ancient coin with no text: a four-leaf clover on heads and a \"1\" on tails. Tap the coin to flip it in place; it lands rotated at a random angle."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1654,6 +1670,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "jsownz/omasweeper": {
+      "name": "omasweeper",
+      "description": "主屏幕上的方块风扫雷益智游戏：简单、中等、困难三种棋盘，每级记录最佳时间，8 位街机风格。",
+      "source": {
+        "name": "omasweeper",
+        "description": "Blocky mine-finding puzzle for your home screen: Easy, Medium and Hard boards, per-level best times, 8-bit arcade styling."
       }
     },
     "juandevgado/key-app-launcher-t9": {
@@ -3776,6 +3800,14 @@
         "description": "Sudoku in a terminal tile: every puzzle has exactly one solution. Picture grid, tap and keyboard play, pencil notes, check, hints, undo, pausable timer, 3 levels, saved game. Node.js only."
       }
     },
+    "vojtovr9-spec/terminal-player": {
+      "name": "终端播放器",
+      "description": "终端风格的音乐控制，适用于手机上任何正在播放的应用，致敬 CLIamp",
+      "source": {
+        "name": "terminal player",
+        "description": "Terminal-style controls for the music playing in any phone app, in the spirit of CLIamp"
+      }
+    },
     "vorwes/weather-wear": {
       "name": "天气与穿搭",
       "description": "本地天气和实用穿搭建议，可保存衣着偏好。需要已安装并登录 Codex。",
@@ -4034,6 +4066,14 @@
         "description": "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"
       }
     },
+    "avilbopalia/lucid": {
+      "name": "lucid",
+      "description": "离线照片工作室：AI 4 倍放大、去除和虚化背景、人像增强、老照片修复。无需账号，没有广告，不上传，不限次数。",
+      "source": {
+        "name": "lucid",
+        "description": "Offline photo studio: 4x AI upscaling, background removal and blur, portrait enhance and old-photo restore. No account, no ads, no upload, no limit."
+      }
+    },
     "bashln/mahjong": {
       "name": "mahjong",
       "description": "16 位像素风麻将接龙，含两格托盘、技能和匿名联赛排名（仅随机可改的昵称和分数，零个人数据）",
@@ -4056,6 +4096,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunocorisco86/cypher-draw": {
+      "name": "cypher-draw",
+      "description": "密码朋克复古风派对抽签，带点阵烟花：不重复抽取，适合年终聚会。",
+      "source": {
+        "name": "cypher-draw",
+        "description": "Cypherpunk retro party raffle with dot-matrix pyrotechnics — draws without repeating for year-end gatherings."
       }
     },
     "brunozer0/cinearchive": {
@@ -4234,6 +4282,14 @@
         "description": "Notes with a live graph in the ODDFRAME style: shared tags, mentions and [[links]] pull notes together; also opens the .md files of a folder you pick."
       }
     },
+    "kotyarastih-droid/owl-share": {
+      "name": "owl 分享",
+      "description": "选择一个文件，获取它的链接或二维码：整个 OWL 文件都在其中，另一部手机会在启动器中打开它",
+      "source": {
+        "name": "owl share",
+        "description": "Pick a file and get its link or its QR code: the whole OWL file travels inside, and the other phone opens it in the launcher"
+      }
+    },
     "liapunartem/agy-chat": {
       "name": "Agy Chat",
       "description": "通过 ACP 使用 Antigravity CLI（agy）的图形聊天：工具审批、项目、并行会话、模型与思考级别、配额和附件。",
@@ -4272,6 +4328,14 @@
       "source": {
         "name": "solitaire",
         "description": "Classic Klondike solitaire: tap a card to send it where it fits, draw one or three, undo, auto-finish"
+      }
+    },
+    "phoenixbyrd/atom-trap": {
+      "name": "原子陷阱",
+      "description": "困住弹跳的原子：筑墙，占领超过 75% 的空间，并赶在时间耗尽之前。沿用 Windows 95 时代经典游戏的规则",
+      "source": {
+        "name": "atom trap",
+        "description": "Trap the bouncing atoms: build walls, capture over 75% of the chamber and beat the clock. With the rules of the Windows 95 classic"
       }
     },
     "phoenixbyrd/irc": {
@@ -4908,6 +4972,14 @@
         "description": "A Material 3 daily dash: clock and week, weather, quick tiles, media, phone stats and notifications on tonal cards"
       }
     },
+    "erickwendel/sky-net": {
+      "name": "sky.net",
+      "description": "3D 地球仪上的实时飞机：从整个星球缩放到你的街道，点按飞机查看航线。可用已保存的数据离线使用；省电，仅在显示时才有动画。",
+      "source": {
+        "name": "sky.net",
+        "description": "Live aircraft on a 3D globe: zoom from the planet to your street, tap a plane for its route. Works offline from saved planes and maps; light on battery, it animates only while on screen."
+      }
+    },
     "fullmetallcoyote-code/khronometrazh-vyezda": {
       "name": "出警计时器",
       "description": "全屏记录消防队出警的每个环节用时，可导出为文本文件。俄语",
@@ -5082,6 +5154,14 @@
       "source": {
         "name": "productivity terminal",
         "description": "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"
+      }
+    },
+    "khurramrizvi/fastlane": {
+      "name": "fastlane",
+      "description": "时间线主界面：杂志风格的大时钟，从未来到过去连续的竖直时间轴，以及拇指可及的最近应用栏",
+      "source": {
+        "name": "fastlane",
+        "description": "Fastlane timeline face: sculpted editorial clock, continuous future-to-past vertical spine, and a thumb-reachable recent apps dock"
       }
     },
     "khurramrizvi/moon": {

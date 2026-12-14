@@ -504,6 +504,14 @@
         "description": "Upcoming events from one or more Google calendars (or any iCal link). Tap for the full agenda, quick add (\"dentist friday at 3pm\") and settings: calendars, colors, days ahead"
       }
     },
+    "codebyahad/anime-list": {
+      "name": "anime-liste",
+      "description": "Deine Anime-Merkliste und was du gerade schaust, mit Folgenfortschritt und Bildern, aus einem öffentlichen MyAnimeList- oder AniList-Profil",
+      "source": {
+        "name": "anime list",
+        "description": "Your anime watchlist and what you are watching, with episode progress and artwork, from a public MyAnimeList or AniList profile"
+      }
+    },
     "codercat346/taskwatch": {
       "name": "taskwatch",
       "description": "Prozesse und Speicher auf einen Blick: aktuelle CPU, belegter RAM, Anzahl laufender Prozesse und ein Tippen zum Beenden oder Abschießen.",
@@ -790,6 +798,14 @@
       "source": {
         "name": "stocks",
         "description": "Prices for the tickers you pick (stocks, ETFs, crypto as BTC-USD), as a list, a heatmap or one big chart."
+      }
+    },
+    "fmb4910-ops/moneda": {
+      "name": "moneda",
+      "description": "Realistische antike Münze in Pixel-Art, ohne Text: vierblättriges Kleeblatt auf der Vorderseite, eine „1“ hinten. Tippen wirft sie an Ort und Stelle; sie landet in zufälligem Winkel.",
+      "source": {
+        "name": "moneda",
+        "description": "Realistic pixel-art ancient coin with no text: a four-leaf clover on heads and a \"1\" on tails. Tap the coin to flip it in place; it lands rotated at a random angle."
       }
     },
     "fortrest-jr/music-remote": {
@@ -1654,6 +1670,14 @@
       "source": {
         "name": "xfeed",
         "description": "Latest posts from only the X accounts you choose, no login or API key, with a notification when they post. A feed without the timeline"
+      }
+    },
+    "jsownz/omasweeper": {
+      "name": "omasweeper",
+      "description": "Klotziges Minensuch-Rätsel für den Startbildschirm: Felder in Leicht, Mittel und Schwer, Bestzeiten je Stufe, Look wie am 8-Bit-Automaten.",
+      "source": {
+        "name": "omasweeper",
+        "description": "Blocky mine-finding puzzle for your home screen: Easy, Medium and Hard boards, per-level best times, 8-bit arcade styling."
       }
     },
     "juandevgado/key-app-launcher-t9": {
@@ -3776,6 +3800,14 @@
         "description": "Sudoku in a terminal tile: every puzzle has exactly one solution. Picture grid, tap and keyboard play, pencil notes, check, hints, undo, pausable timer, 3 levels, saved game. Node.js only."
       }
     },
+    "vojtovr9-spec/terminal-player": {
+      "name": "terminal-player",
+      "description": "Steuerung im Terminal-Stil für die Musik, die in einer beliebigen Handy-App läuft, im Geist von CLIamp",
+      "source": {
+        "name": "terminal player",
+        "description": "Terminal-style controls for the music playing in any phone app, in the spirit of CLIamp"
+      }
+    },
     "vorwes/weather-wear": {
       "name": "wetter & kleidung",
       "description": "Lokales Wetter und praktische Outfit-Vorschläge mit gespeicherten Kleidungsvorlieben. Braucht ein installiertes und angemeldetes Codex.",
@@ -4034,6 +4066,14 @@
         "description": "2048: swipe to slide the tiles, merge equal ones, and keep going as long as the board has room"
       }
     },
+    "avilbopalia/lucid": {
+      "name": "lucid",
+      "description": "Fotostudio ohne Internet: 4x KI-Hochskalierung, Hintergrund entfernen oder unscharf, Porträts verbessern, alte Fotos auffrischen. Kein Konto, keine Werbung, kein Upload, kein Limit.",
+      "source": {
+        "name": "lucid",
+        "description": "Offline photo studio: 4x AI upscaling, background removal and blur, portrait enhance and old-photo restore. No account, no ads, no upload, no limit."
+      }
+    },
     "bashln/mahjong": {
       "name": "mahjong",
       "description": "16-Bit-Pixel-Mahjong-Solitaire mit 2-Platz-Ablage, Fähigkeiten und anonymer Liga-Rangliste (nur zufälliger, änderbarer Spitzname und Punkte, keine persönlichen Daten)",
@@ -4056,6 +4096,14 @@
       "source": {
         "name": "Glass Happiness",
         "description": "A falling-sand terrarium: pour gravel, charcoal, perlite and soil, rake it level, water it and grow humidity-loving plants by a window with a day and night"
+      }
+    },
+    "brunocorisco86/cypher-draw": {
+      "name": "cypher-draw",
+      "description": "Cypherpunk-Verlosung im Retro-Look für Partys, mit Feuerwerk aus Punktmatrix: zieht ohne Wiederholung, für Feiern zum Jahresende.",
+      "source": {
+        "name": "cypher-draw",
+        "description": "Cypherpunk retro party raffle with dot-matrix pyrotechnics — draws without repeating for year-end gatherings."
       }
     },
     "brunozer0/cinearchive": {
@@ -4234,6 +4282,14 @@
         "description": "Notes with a live graph in the ODDFRAME style: shared tags, mentions and [[links]] pull notes together; also opens the .md files of a folder you pick."
       }
     },
+    "kotyarastih-droid/owl-share": {
+      "name": "owl teilen",
+      "description": "Wähle eine Datei und erhalte ihren Link oder QR-Code: Die ganze OWL-Datei steckt darin, und das andere Handy öffnet sie im Launcher",
+      "source": {
+        "name": "owl share",
+        "description": "Pick a file and get its link or its QR code: the whole OWL file travels inside, and the other phone opens it in the launcher"
+      }
+    },
     "liapunartem/agy-chat": {
       "name": "Agy Chat",
       "description": "Chat-Oberfläche für die Antigravity CLI (agy) über ACP mit Werkzeugfreigaben, Projekten, parallelen Sitzungen, Modell- und Denkstufenwahl, Kontingenten und Anhängen.",
@@ -4272,6 +4328,14 @@
       "source": {
         "name": "solitaire",
         "description": "Classic Klondike solitaire: tap a card to send it where it fits, draw one or three, undo, auto-finish"
+      }
+    },
+    "phoenixbyrd/atom-trap": {
+      "name": "atomfalle",
+      "description": "Fang die springenden Atome: Wände bauen, über 75 % der Kammer erobern und schneller sein als die Uhr. Mit den Regeln des Klassikers von Windows 95",
+      "source": {
+        "name": "atom trap",
+        "description": "Trap the bouncing atoms: build walls, capture over 75% of the chamber and beat the clock. With the rules of the Windows 95 classic"
       }
     },
     "phoenixbyrd/irc": {
@@ -4908,6 +4972,14 @@
         "description": "A Material 3 daily dash: clock and week, weather, quick tiles, media, phone stats and notifications on tonal cards"
       }
     },
+    "erickwendel/sky-net": {
+      "name": "sky.net",
+      "description": "Flugzeuge live auf einem 3D-Globus: vom Planeten bis zu deiner Straße zoomen, Flugzeug antippen für die Route. Geht offline mit gespeicherten Daten; schont den Akku, bewegt sich nur, wenn sichtbar.",
+      "source": {
+        "name": "sky.net",
+        "description": "Live aircraft on a 3D globe: zoom from the planet to your street, tap a plane for its route. Works offline from saved planes and maps; light on battery, it animates only while on screen."
+      }
+    },
     "fullmetallcoyote-code/khronometrazh-vyezda": {
       "name": "ausrück-timer",
       "description": "Zeitmessung eines Feuerwehreinsatzes im Vollbild, Schritt für Schritt, mit Export in eine Textdatei. Auf Russisch",
@@ -5082,6 +5154,14 @@
       "source": {
         "name": "productivity terminal",
         "description": "A productivity terminal in Portuguese: apps within thumb reach, agenda, notes with reminders, voice input, focus mode, media controls and quick search"
+      }
+    },
+    "khurramrizvi/fastlane": {
+      "name": "fastlane",
+      "description": "Zeitleisten-Oberfläche: markante Uhr im Magazinstil, eine durchgehende senkrechte Linie von der Zukunft in die Vergangenheit und ein Dock mit den letzten Apps in Daumennähe",
+      "source": {
+        "name": "fastlane",
+        "description": "Fastlane timeline face: sculpted editorial clock, continuous future-to-past vertical spine, and a thumb-reachable recent apps dock"
       }
     },
     "khurramrizvi/moon": {
